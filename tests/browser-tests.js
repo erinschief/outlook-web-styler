@@ -145,6 +145,39 @@
     assert(w.parseTimeRange('9:00 – 10:30 AM').end===630,'Range parsing');
     assert(w.parseDuration('1 hr 30 min')===90 && w.parseDuration('1.5 hours')===90,'Duration parsing');
   });
+  await test('Compact subjects exclude categories; every task scrolls at the existing height', () => {
+    const saved=[...w.cache],savedTab=w.state.tab,savedTodo=w.state.todo;
+    const el=row('compact-subject','Search Committee Meeting');
+    const subject=el.querySelector('.TtcXM');subject.className='YVHQ3';
+    const line=document.createElement('div');line.className='IjzWp';
+    const tag=el.querySelector('.fui-Tag__primaryText');
+    const pill=document.createElement('span');pill.className='fui-Tag';pill.style.backgroundColor='rgb(240, 220, 200)';pill.appendChild(tag);
+    line.append(pill,subject);el.appendChild(line);
+    w.scrapeMessages();
+    assert(w.cache.get('compact-subject').subject==='Search Committee Meeting','Category became the subject');
+    assert(w.cache.get('compact-subject').categoryStyles[0].bg==='rgb(240, 220, 200)','Category color read from text instead of pill');
+    w.cache.clear();
+    for(let i=0;i<12;i++)w.cache.set(`all-${i}`,{id:`all-${i}`,subject:`Email ${i}`,sender:'Sender',categories:['Self: Review','Waiting on: reply'],date:null});
+    w.state.tab='todo';
+    for(const kind of ['self','waiting']){
+      w.state.todo=kind;w.state.todoExpanded=true;w.render();
+      const flow=w.root.querySelector('[data-flow]');
+      assert(w.root.querySelectorAll('.eiw-card').length===12,'Tasks were truncated');
+      assert(!w.root.querySelector('[data-action="todo-expand"]'),'Expansion button remains');
+      assert(Math.abs(flow.getBoundingClientRect().height-Math.min(355,innerHeight*.42))<2,'List height changed');
+      assert(flow.scrollHeight>flow.clientHeight,'List does not scroll');
+      flow.scrollTop=flow.scrollHeight;assert(flow.scrollTop>0,'Cannot reach later tasks');
+      const title=w.root.querySelector('[data-edit-title]');
+      assert(title.textContent==='Email 0' && title.isContentEditable,'Missing editable email title');
+      assert(w.root.querySelectorAll('.eiw-card:first-child .eiw-tag').length===2,'Missing category pills');
+      title.focus();title.textContent='My local title';title.blur();title.dispatchEvent(new FocusEvent('focusout',{bubbles:true}));w.render();
+      assert(w.root.querySelector('[data-edit-title]').textContent==='My local title','Local title was lost');
+      assert(w.cache.get('all-0').subject==='Email 0','Local edit changed email subject');
+      delete w.state.titleEdits['all-0'];
+    }
+    el.remove();w.cache.clear();for(const [id,item] of saved)w.cache.set(id,item);
+    w.state.tab=savedTab;w.state.todo=savedTodo;w.render();
+  });
   await test('Pinned clock does not invent a date', () => {
     const el=document.createElement('div');el.innerHTML='<span>9:30 AM</span>';
     assert(w.rowDate(el,'Pinned')===null,'Pinned date guessed');

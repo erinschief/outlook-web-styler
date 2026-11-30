@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Outlook Inbox Widgets
 // @namespace    https://github.com/erinschief/outlook-web-styler
-// @version      0.4.18
+// @version      0.4.19
 // @description  Collapsible personal-inbox widgets for unread mail, today's schedule, focus sessions, and Self/Waiting categories.
 // @author       Erin
 // @icon         data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAYAAADimHc4AAAACXBIWXMAAAsTAAALEwEAmpwYAAAG4klEQVR4nO2dW4wURRSGDyreQNQQjfGWKKAxMRGviS8mJohoolG8RhIfffVJfRBlE0F5lIiY3amaXXYTCWs2UTRqAGOiDyYGkCjhsu7OqR5RXPCCLCASsc05vTO4Y0/T3VXd1bcvqRdmtqbr/HU5dep0AVBRUVFRUVFRUVFRUVFRUREF0bgRhPMSSNwKQu0BgUdBKreQReDRqTZuAalehL7xGywa3rkDBH5m3SjSdsGtUHNuT8/wK9xzQOJbIPAf+41X2ShkC4Fr2DaJ0o+XVL1eBQmxhW2UYM/far2RMgciJDISaNqx3TiZl4JvmjU+LTJBc75QEyDUcujHhTB4YBYUlcEDs0DgrdxWoQ4GCHCKv2eMoKlH4Hsg9lwEZWNodA5INRIgwmZzfn6Q8V13BpSVFe5ZgSLUxxbo/whvsrpNOyXs+Z30jl/cdToS6gXQxtv1+VW+XL/ygiDVq8lNQ1Lt86+8cYuJZy8EtOD6T0N79SuXOOlb+dqJ2SaevRDQVOw/Aib1K++2wFSkZKdKgIwKINRK9oXLztDoHLZF6gJ4c9yv7Kb24/lQNnq3zQTpPAdS/Rxoo2QFaI+GJj/MsHs2FB3XnQHCeQIEjoWyjTZhfuT0iNjFD1dUpLMIBG6PZJN0BbB1SpQwonkzCPwwli3sCDB1SiRxGGrN+ZBXesevBYG9HN2Mawdt4v7w6XKSG9GPV0BeWL9/LkhcDVKd0G6/Nl0rp/lQ7YwwIo5yo7Lsug5SvJ+Dj4cjGHk3r3upC9AKx/KPYyPC+nCIG7lm9DzICnzcSi4l/hShQ+2f5vlZEaDF8K5z+WECT4k6G6AQpPOs9fOEmvNQ94Cjbwf6jTvQcPOCafVYFaDFOudSnmYEHo/Qk74GgfdC2gi8GwR+GaHD/OUtyKOX+daXCQFa9P1wNT+swL8jpnQshKSp4U3snYXv8af4+33qusB6MyWAbmOlcz2YJulOkUkBpg/3LyIP98Gxy7WfP61pMdMCtOtyFoHE78KPCHUEJPb8b8ELAzkGwnmeF83wv7ePvbo4jkEuBNB1+VaEyDhrucbsZUV0jUm0uORGgBa9P14YedPDqeEBwT6bm8PcCaC37f8KROOedh218btAqs+thkdyK0CLAWceSLUhdNq79z1KihqJ+Dcb+LdMk3sBTIR+bYbICyOAzuGHzUOiwgnQ9mjUsmjBvrbhG/y3VEcadJsGcy1A1ANwm4kC5BTQaCukANMTYVeCxGM+hj/Gn9F3wkLZfXV8cGqnTOvO3qmN20mvUORT7QGJm0CoN0DiA4EZgRwVxpdBqD+LKUAL4VwJQq3j3s5Fvc3/Fgba5ZIhvRhV9BMvMq7AjVDDJV13zPXmne2NZiEFiIuXTvKt/sLeFmMn1HBpQPBvO2hTBAHqYwuSfcEQN/smH9BuH8ougFCPRTzjjVuOQA2fMd+AvArg8lzfk4LhO0fDarPHrHkUwCXjq3fSN357bVhnToQ8CiDIZbRk/NMj4bVyClBvPGXf+O2RsKxcAtTZ25nMkAB/6Ede8ySANOFq4kcw0LzK8+PVxwZE+LQcAkj1uJFeS4ZvUf/+GjOjAR8ttgAuvTRhaIfbiZmpaGd8r4gzE/wqzdBb8pJiOyZ6akICUKk37o/ZuC55k2lksYUlUvKXJQHoKNToVQVSvQLZeUn6ROYFoMSwWLEhuh3Qf147mIlcf2lw+gklgIaXJBqLozeQrmbsXulIakd+3fBSWtITQMdLEup1MDwNeSJEOYUyjTCcQdGJ0SkKP4jXyLq6LfhFNTzEV7bQ99K+xENGebnCsgB0vBkbuhfTZEPjlvX753Y81y+5EYA6amzoXSgTW3PdMtyRQEup7LkRQJ0AAxe3Bq0HyZfebTP1BDiDF5NpAQhKEefpSOPlZZ0y1OH6Rp2CzuTFZHYK8r2mCzenLkBfx7tanMsT4e91DawlgNoNicTg6XZAEsNLYko2Hi/+k5bOBsBNuRFAqPehcIiIx492R8AqKBwyYijCpgA15z4oHGsnZk/LxcysAHjMTKJWFhG4MfMCCPUuFJYaLsm+AHEioXnB5SPJcG/T2BBAqG+sX0qSODVcamQjpvu5rwDOw1AKZIiNIYUfyIie8T4x/rnf90tDrTm/axKBnXI4kYtHMo10nsyA4b2SSLp6HhABVwmnVrAHSotLXhG9Q2bJ+ALX2jZBNhBd/vuVZHv+atvNzp57KtTvKRj/CAh82nZzs8mAM4+zlBObcsg1PcOdchVAMaNHeFdqzvg7yrPJMrlAU6KsdzXO8RgL7HEOrFFsp/DhhaThW7saizljjU6r6MiQ75qgSwPpsJ/fwt899dkqjucXNqRcUVFRUQEp8y+HrrdrbFozEgAAAABJRU5ErkJggg==
@@ -27,7 +27,6 @@
     collapsed: false,
     tab: 'timeline',
     todo: 'self',
-    todoExpanded: false,
     selfOrder: [],
     selfSort: 'custom',
     titleEdits: {},
@@ -284,13 +283,11 @@
     #${ROOT_ID} .eiw-kinds{display:flex;gap:4px;flex-wrap:wrap}.eiw-kinds button{padding:3px 7px}
     #${ROOT_ID} .eiw-cf{height:min(355px,42vh);overflow:auto;overscroll-behavior:contain;padding:4px 3px;scrollbar-width:thin}
     #${ROOT_ID} .eiw-cfst{display:flex;flex-direction:column;gap:7px}.eiw-card{position:relative!important;transform:none!important;opacity:1!important;height:92px;min-height:92px;padding:9px 40px 8px 11px;display:block;flex:none}
-    #${ROOT_ID} .eiw-cf.expanded{height:min(480px,55vh)}
-    #${ROOT_ID} .eiw-card-title{height:auto;min-height:19px;line-height:19px;white-space:nowrap;padding-right:95px;cursor:text;outline:none}
-    #${ROOT_ID} .eiw-reply{position:absolute;right:38px;top:8px;max-width:120px;text-align:right;color:var(--mute);font-size:9px;line-height:1.2;white-space:nowrap}.eiw-reply b{font-size:11px;color:var(--ink)}
+    #${ROOT_ID} .eiw-card-title{height:auto;min-height:19px;line-height:19px;white-space:nowrap;margin-right:130px;cursor:text;outline:none}
+    #${ROOT_ID} .eiw-reply{position:absolute;right:38px;top:8px;max-width:120px;text-align:right;color:var(--mute);font-size:9px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.eiw-reply b{font-size:11px;color:var(--ink)}
     #${ROOT_ID} .eiw-open{position:absolute;right:7px;top:31px}.eiw-open svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.45;stroke-linecap:round;stroke-linejoin:round}.eiw-drag-edge{position:absolute;left:0;top:0;bottom:0;width:13px;cursor:grab;touch-action:none}.eiw-drag-edge:active{cursor:grabbing}
     #${ROOT_ID} .eiw-age{position:absolute;left:9px;top:16px;width:54px;text-align:center}.eiw-age b{display:block;font-size:18px;line-height:1}.eiw-age span{font-size:9px;color:var(--mute)}.eiw-card.waiting{padding-left:70px}
     #${ROOT_ID} .eiw-people{display:flex;gap:0;height:18px;overflow:hidden}.eiw-person+.eiw-person:before{content:"·";padding:0 5px;color:var(--mute)}
-    #${ROOT_ID} .eiw-flow-foot{display:flex;gap:6px;justify-content:flex-end;align-items:center;margin-top:7px}
     #${ROOT_ID} .eiw-kind-icon{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;vertical-align:-2px;flex:none;margin-right:4px}
     #${ROOT_ID} .eiw-part{display:flex;flex-direction:column;align-items:center;justify-content:center}
     #${ROOT_ID} .eiw-bname.overlap-hidden{visibility:hidden}
@@ -355,7 +352,7 @@
       const categoryNodes = [...el.querySelectorAll('[aria-label^="Search for all messages with the category"], .fui-Tag__primaryText')];
       const categoryStyles = categoryNodes.map(n => {
         const name = n.textContent.trim();
-        const tag = n.closest('[class*="Tag"],button,span') || n;
+        const tag = n.closest('.fui-Tag, [aria-label^="Search for all messages with the category"], [title^="Search for all messages with the category"]') || n;
         const style = getComputedStyle(tag);
         return { name, bg: style.backgroundColor, color: style.color, border: style.borderColor };
       }).filter(x => x.name);
@@ -364,10 +361,15 @@
       const styles = new Map();
       const fontSize = n => { if (!styles.has(n)) styles.set(n, getComputedStyle(n).fontSize); return styles.get(n); };
       const sender = el.querySelector('span[title*="@"]')?.textContent.trim() ||
-        el.querySelector('.ESO13 span')?.textContent.trim() ||
+        el.querySelector('.ESO13 span, .JBWmn span')?.textContent.trim() ||
         spans.find(n => visible(n) && fontSize(n) === '14px' && !n.className.includes('Avatar'))?.textContent.trim() || 'Unknown sender';
-      const subject = el.querySelector('.TtcXM')?.textContent.trim() ||
-        spans.find(n => visible(n) && fontSize(n) === '13px' && n.textContent.trim().length > 4)?.textContent.trim() || '(no subject)';
+      // Compact rows put category tags before the subject and omit .TtcXM.
+      // Read the subject container first; never let a tag or its wrapper become a title.
+      const isSubject = n => !n.closest('.fui-Tag, [aria-label^="Search for all messages with the category"], [title^="Search for all messages with the category"]') &&
+        !n.querySelector('.fui-Tag__primaryText') && !n.closest('button, [role="checkbox"], .fui-Avatar') &&
+        n.textContent.trim() && !categories.includes(n.textContent.trim());
+      const subject = [...el.querySelectorAll('.TtcXM, .IjzWp > .YVHQ3')].find(isSubject)?.textContent.trim() ||
+        spans.find(n => isSubject(n) && !n.querySelector('span') && visible(n) && fontSize(n) === '13px' && n.textContent.trim() !== sender)?.textContent.trim() || '(no subject)';
       const dated = [...el.querySelectorAll('[title]')].find(n => /\b20\d{2}\b/.test(n.title) && /\d{1,2}:\d{2}/.test(n.title));
       const date = parseDateTitle(dated?.title) || rowDate(el, currentGroup);
       const old = target.get(id) || cache.get(id) || {};
@@ -537,9 +539,7 @@
       const rank = new Map(state.selfOrder.map((id, i) => [id, i]));
       items.sort((a,b) => pinnedFirst(a,b) || (rank.get(a.id) ?? Infinity) - (rank.get(b.id) ?? Infinity));
     } else items.sort(pinnedFirst);
-    const limit = matchMedia('(max-width:700px)').matches ? 3 : 5;
-    const shown = state.todo === 'waiting' || state.todoExpanded ? items : items.slice(0, limit);
-    const cards = shown.map(x => {
+    const cards = items.map(x => {
       const title = state.titleEdits[x.id] || x.subject;
       const people = x.sender.split(/\s*;\s*/).filter(Boolean).map(p => `<span class="eiw-person">${esc(p)}</span>`).join('');
       const styleFor = name => x.categoryStyles?.find(s => s.name === name) || {};
@@ -549,8 +549,7 @@
       return `<article class="eiw-card ${state.todo === 'waiting' ? 'waiting' : ''} ${x.days > 30 ? 'overdue' : ''}" data-message-id="${esc(x.id)}">${state.todo === 'self' && state.selfSort === 'custom' ? '<span class="eiw-drag-edge" data-drag-edge title="Drag the left edge to reorder"></span>' : ''}${age}<div class="eiw-card-title" data-edit-title="${esc(x.id)}" contenteditable="true" spellcheck="false">${esc(title)}</div>${reply}<div class="eiw-people">${people}</div><div class="eiw-tags">${tag(x.mainCategory || x.action, 'main')}${x.extras.map(t => tag(t, 'extra')).join('')}</div><button class="eiw-open" data-open-message="${esc(x.id)}" title="View message" aria-label="View message: ${esc(title)}"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M7 4H4.5A1.5 1.5 0 0 0 3 5.5v8A1.5 1.5 0 0 0 4.5 15h8a1.5 1.5 0 0 0 1.5-1.5V11"/><path d="M9 3h6v6M15 3 8 10"/></svg></button></article>`;
     }).join('');
     const sortToggle = state.todo === 'self' ? `<div class="eiw-switch eiw-sort"><button data-self-sort="custom" aria-pressed="${state.selfSort === 'custom'}">Custom</button><button data-self-sort="recent" aria-pressed="${state.selfSort === 'recent'}">Recent</button></div>` : '';
-    const showAll = state.todo === 'self' && items.length > limit ? `<button class="eiw-btn" data-action="todo-expand">${state.todoExpanded ? `Collapse to top ${limit}` : `Show all ${items.length}`}</button>` : '';
-    return `<div class="eiw-hd"><div class="eiw-switch"><button data-todo="self" aria-pressed="${state.todo === 'self'}">Self ${selfItems.length}</button><button data-todo="waiting" aria-pressed="${state.todo === 'waiting'}">Waiting ${waitingItems.length}</button></div>${sortToggle}</div><div class="eiw-cf ${state.todoExpanded ? 'expanded' : ''}" data-flow data-limit="${limit}"><div class="eiw-cfst">${cards || `<div class="eiw-empty">No inbox messages have this category.</div>`}</div></div><div class="eiw-flow-foot">${showAll}</div>`;
+    return `<div class="eiw-hd"><div class="eiw-switch"><button data-todo="self" aria-pressed="${state.todo === 'self'}">Self ${selfItems.length}</button><button data-todo="waiting" aria-pressed="${state.todo === 'waiting'}">Waiting ${waitingItems.length}</button></div>${sortToggle}</div><div class="eiw-cf" data-flow><div class="eiw-cfst">${cards || `<div class="eiw-empty">No inbox messages have this category.</div>`}</div></div>`;
   }
 
   function panelHTML() {
@@ -942,7 +941,7 @@
         if (nextTab === 'schedule') void refreshScheduleFromMyDay();
         return;
       }
-      if (target.dataset.todo) { state.todo = target.dataset.todo; state.todoExpanded = false; save(); render(); return; }
+      if (target.dataset.todo) { state.todo = target.dataset.todo; save(); render(); return; }
       if (target.dataset.selfSort) { state.selfSort = target.dataset.selfSort; save(); render(); return; }
       if (target.dataset.openMessage) {
         const item = cache.get(target.dataset.openMessage);
@@ -966,7 +965,6 @@
         case 'scan':
           if (state.collapsed) { state.collapsed = false; save(); render(); }
           queueScan(true, 0); break;
-        case 'todo-expand': state.todoExpanded = !state.todoExpanded; save(); render(); break;
         case 'todo-top': root.querySelector('[data-flow]')?.scrollTo({top:0,behavior:'smooth'}); break;
         case 'all-day-toggle': state.allDayExpanded = !state.allDayExpanded; save(); render(); break;
         case 'cancel-block': pendingBlock = null; render(); break;
