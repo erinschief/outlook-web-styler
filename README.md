@@ -130,3 +130,9 @@ Open the printed local file URL in Chromium; it displays its own pass/fail resul
 [MIT](LICENSE)
 
 
+
+### Toolbar visibility and inbox sync
+
+Open Tampermonkey while viewing Outlook, expand **Outlook Web Styler and QOL Improvements**, and choose **Toolbar >**. Click any **Show …: Yes/No** entry to toggle it directly in the extension menu: Teams, My Day, Notifications, Sync / Refresh, Settings, More options, and Account / Profile. Changes apply immediately and save in Tampermonkey for this browser. Teams, Sync, and More options are hidden by default; the other items remain visible. The toolbar menu remains accessible from Tampermonkey even when Outlook's Settings button is hidden.
+
+Clicking the top-left **Back to inbox** button returns to Mail and invokes Outlook's native Sync action once the Inbox is ready. Hiding Sync does not disable this action.

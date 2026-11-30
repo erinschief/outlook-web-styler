@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Outlook Web Styler and QOL Improvements
-// @version      0.74
-// @description  Outlook web: hides left rail, app launcher and Teams button; adds a collapsible apps menu (Mail/Calendar/To Do) in the top bar; floating full-width layout.
+// @version      0.76
+// @description  Outlook web: configurable header buttons, inbox sync, hidden left rail and app launcher; adds a collapsible apps menu (Mail/Calendar/To Do) in the top bar; floating full-width layout.
 // @author       Erin
 // @match        https://outlook.office.com/*
 // @match        https://outlook.office365.com/*
@@ -14,6 +14,8 @@
 // @grant        GM_addStyle
 // @grant        GM_getValue
 // @grant        GM_setValue
+// @grant        GM_unregisterMenuCommand
+// @grant        GM_addValueChangeListener
 // @grant        GM_registerMenuCommand
 // ==/UserScript==
 
@@ -116,21 +118,15 @@
     html:has(#OwaTitleBar) #MainModule { border-radius: var(--erin-radius) var(--erin-radius) 0 0 !important; overflow: hidden !important; }
     html:has(#OwaTitleBar) [data-app-section="NotificationPane"] { padding-right: var(--erin-gap) !important; }
     #owaAppLauncherBtn_container { display: none !important; }
-    #owaTeamsBtn_container { display: none !important; }
 
-    /* Right-hand button group. It is a Fluent Overflow container; its Teams item (hidden by us) still
-       reserved a slot in Outlook's width math, so My Day and Settings were pushed into the "..." menu
-       while ~50px sat empty. Take overflow out of the equation: keep My Day, bell and Settings always
-       displayed (ID selectors beat Outlook's overflow hiding), drop the "..." menu button, and size the
-       group to its three buttons. The page's own min-width is 418px, where all three buttons still fit; below 450px the
-       "Outlook" word is hidden to make room. */
+    /* Size the header group to its visible buttons instead of Outlook's stale overflow slots.
+       Per-item visibility is applied separately from the saved Tampermonkey settings. */
     div:has(> #owaHeaderButtonGroupRight_container) {
       flex: 0 0 auto !important; width: auto !important;
       min-width: 0 !important; max-width: none !important; margin-right: 0 !important;
     }
     #owaHeaderButtonGroupRight_container { width: auto !important; }
-    #owaHeaderButtonGroupRight_container > [data-overflow-item]:not(#owaTeamsBtn_container) { display: flex !important; }
-    #owaOverflowMenuBtn_container { display: none !important; }
+    #owaHeaderButtonGroupRight_container > [data-overflow-item] { display: flex !important; }
     /* Outlook hides the "Outlook" label whenever search is active, even in wide windows where there is
        room. Show it again unless the compact (full-bar) search is open; hide it below 450px for space. */
     html:not([data-erin-search="open"]) #owaBranding_container { display: flex !important; }
@@ -494,6 +490,84 @@
         GM_setValue('sharedMailbox', { address: normalizedAddress, label });
         location.reload();
     });
+
+    const TOOLBAR_ITEMS = [
+        { key: 'teams', id: 'owaTeamsBtn_container', label: 'Teams', visible: false },
+        { key: 'myday', id: 'owaTimePanelBtn_container', label: 'My Day', visible: true },
+        { key: 'notifications', id: 'owaActivityFeedButton_container', label: 'Notifications', visible: true },
+        { key: 'sync', id: 'owaSyncButton_container', label: 'Sync / Refresh', visible: false },
+        { key: 'settings', id: 'owaSettingsBtn_container', label: 'Settings', visible: true },
+        { key: 'more', id: 'owaOverflowMenuBtn_container', label: 'More options', visible: false },
+        { key: 'account', id: 'owa-me-control-container', label: 'Account / Profile', visible: true }
+    ];
+    const toolbarSaved = GM_getValue('toolbarVisibility', {});
+    const toolbarVisibility = Object.fromEntries(TOOLBAR_ITEMS.map(item => [item.key,
+        typeof toolbarSaved?.[item.key] === 'boolean' ? toolbarSaved[item.key] : item.visible]));
+    function applyToolbarVisibility() {
+        for (const item of TOOLBAR_ITEMS) {
+            document.documentElement.setAttribute(`data-erin-toolbar-${item.key}`, toolbarVisibility[item.key] ? 'shown' : 'hidden');
+        }
+    }
+    GM_addStyle(TOOLBAR_ITEMS.map(item =>
+        `html[data-erin-toolbar-${item.key}="hidden"] #${item.id}{display:none!important}`
+    ).join('\n'));
+    applyToolbarVisibility();
+
+    // Same native extension-menu pattern as Tampermonkey Config: a folder of
+    // commands whose labels update in place, rather than a page-owned dialog.
+    let toolbarMenuOpen = false;
+    const toolbarMenuIds = new Map();
+    function registerToolbarMenu() {
+        const wanted = toolbarMenuOpen ? ['back', ...TOOLBAR_ITEMS.map(item => item.key)] : ['folder'];
+        for (const [key, id] of toolbarMenuIds) {
+            if (!wanted.includes(key)) { GM_unregisterMenuCommand(id); toolbarMenuIds.delete(key); }
+        }
+        const register = (key, name, callback) => {
+            const id = GM_registerMenuCommand(name, callback, {
+                id: toolbarMenuIds.get(key), autoClose: false
+            });
+            toolbarMenuIds.set(key, id);
+        };
+        if (!toolbarMenuOpen) {
+            register('folder', 'Toolbar >', () => { toolbarMenuOpen = true; registerToolbarMenu(); });
+            return;
+        }
+        register('back', '< Back', () => { toolbarMenuOpen = false; registerToolbarMenu(); });
+        for (const item of TOOLBAR_ITEMS) {
+            register(item.key, `Show ${item.label}: ${toolbarVisibility[item.key] ? 'Yes' : 'No'}`, () => {
+                toolbarVisibility[item.key] = !toolbarVisibility[item.key];
+                GM_setValue('toolbarVisibility', { ...toolbarVisibility });
+                applyToolbarVisibility();
+                registerToolbarMenu();
+            });
+        }
+    }
+    registerToolbarMenu();
+    GM_addValueChangeListener('toolbarVisibility', (_key, _before, after, remote) => {
+        if (!remote) return;
+        for (const item of TOOLBAR_ITEMS) {
+            toolbarVisibility[item.key] = typeof after?.[item.key] === 'boolean' ? after[item.key] : item.visible;
+        }
+        applyToolbarVisibility(); registerToolbarMenu();
+    });
+
+    let inboxRefreshTimer = 0;
+    function refreshAfterInboxReturn() {
+        clearTimeout(inboxRefreshTimer);
+        const deadline = Date.now() + 8000;
+        const attempt = () => {
+            const inInbox = /^\/mail\/?$|^\/mail\/inbox\/?$/i.test(location.pathname);
+            const sync = document.querySelector('#owaSyncButton_container button, button#owaSyncButton_container');
+            if (inInbox && document.querySelector('[data-app-section="MessageList"]') && sync && !sync.disabled && sync.getAttribute('aria-disabled') !== 'true') {
+                inboxRefreshTimer = 0;
+                sync.click();
+                return;
+            }
+            if (Date.now() < deadline) inboxRefreshTimer = setTimeout(attempt, 150);
+            else inboxRefreshTimer = 0;
+        };
+        inboxRefreshTimer = setTimeout(attempt, 150);
+    }
 
     const APPS = [
         { id: 'Mail', label: 'Mail' }, { id: 'Calendar', label: 'Calendar' }, { id: 'To Do', label: 'To Do' },
@@ -1175,11 +1249,12 @@ async function openSharedMailboxInbox() {
                 clearTimeout(btn._flashT);
                 btn._flashT = setTimeout(() => { gridSvg.style.opacity = '1'; mailSvg.style.opacity = '0'; }, 900);
             };
-            // Click = refresh the mail list (same as clicking Mail in the old left rail); hover opens the flyout.
+            // Click returns to Mail, then invokes native Sync once the Inbox is ready; hover opens the flyout.
             btn.addEventListener('click', (e) => {
                 e.stopPropagation();
                 railBtn('Mail')?.click();
                 pressEscape();
+                refreshAfterInboxReturn();
                 btn._flash();
                 requestAnimationFrame(() => showTip(btn, 950));
             });

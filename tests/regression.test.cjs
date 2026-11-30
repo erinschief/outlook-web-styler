@@ -18,12 +18,12 @@ function load(ctx, from, to, source = widgetSource) { vm.runInContext(section(so
 test('Both full userscripts initialize against a loading Outlook shell', async () => {
   for (const source of [widgetSource, stylerSource]) {
     const frames = [], callbacks = [], styles = [];
-    const html = { dataset: {}, style: { getPropertyValue:()=>'', setProperty(){},removeProperty(){} }, addEventListener(){} };
+    const html = { dataset: {}, setAttribute(){}, style: { getPropertyValue:()=>'', setProperty(){},removeProperty(){} }, addEventListener(){} };
     const doc = { documentElement:html, body:{}, hidden:false, activeElement:null,
       getElementById:id=>id==='OwaTitleBar'?{}:null, querySelector:()=>null, querySelectorAll:()=>[], addEventListener(){} };
     const ctx = context({ document:doc, window:{addEventListener(){}}, Element:class{}, Node:{ELEMENT_NODE:1,TEXT_NODE:3},
       location:{host:'outlook.office.com',pathname:'/mail/inbox'}, MutationObserver:class{observe(){}disconnect(){}},ResizeObserver:class{observe(){}disconnect(){}},
-      GM_addStyle:value=>styles.push(value), GM_getValue:(_,fallback)=>fallback, GM_setValue(){},GM_registerMenuCommand(){},
+      GM_addStyle:value=>styles.push(value), GM_getValue:(_,fallback)=>fallback, GM_setValue(){},GM_registerMenuCommand(){},GM_unregisterMenuCommand(){},GM_addValueChangeListener(){},
       requestAnimationFrame:fn=>{frames.push(fn);return frames.length}, setTimeout:fn=>{callbacks.push(fn);return callbacks.length},clearTimeout(){},
       setInterval:()=>1,clearInterval(){},localStorage:{getItem:()=>null},performance:{now:()=>1000},getComputedStyle:()=>({}),innerWidth:1200 });
     await vm.runInContext(source,ctx);await Promise.resolve();

@@ -18,6 +18,49 @@
   };
   await wait(1800); w.stopAutoScan();
   await test('Both full scripts start without exceptions', () => assert(w.root && window.styler && !errors.length, errors.join('; ') || 'Missing UI'));
+  await test('Toolbar Yes/No toggles live inside the Tampermonkey menu', () => {
+    const bar=document.getElementById('OwaTitleBar');
+    const ids=['owaTeamsBtn_container','owaTimePanelBtn_container','owaActivityFeedButton_container','owaSyncButton_container','owaSettingsBtn_container','owaOverflowMenuBtn_container'];
+    const group=document.createElement('div');group.id='owaHeaderButtonGroupRight_container';bar.appendChild(group);
+    for(const id of ids){const host=document.createElement('div');host.id=id;host.dataset.overflowItem='';const b=document.createElement('button');b.textContent=id;host.appendChild(b);group.appendChild(host);}
+    assert(getComputedStyle(document.getElementById('owaSyncButton_container')).display==='none','Sync is not hidden by default');
+    menuCommands.get('Toolbar >')();
+    assert(!document.querySelector('#erin-toolbar-settings'),'Unexpected page dialog');
+    const labels=['Teams','My Day','Notifications','Sync / Refresh','Settings','More options','Account / Profile'];
+    const keys=['teams','myday','notifications','sync','settings','more','account'];
+    assert([...menuCommands.keys()].filter(name=>name.startsWith('Show ')).length===7,'Missing toolbar toggles');
+    for(let i=0;i<labels.length;i++){
+      const name=[...menuCommands.keys()].find(name=>name.startsWith(`Show ${labels[i]}: `));
+      const original=name.endsWith('Yes');
+      menuCommands.get(name)();
+      assert(stored.get('toolbarVisibility')[keys[i]]===!original,'Setting not saved');
+      assert(document.documentElement.getAttribute(`data-erin-toolbar-${keys[i]}`)===(!original?'shown':'hidden'),'Visibility not updated');
+      const changed=`Show ${labels[i]}: ${original?'No':'Yes'}`;
+      assert(menuCommands.has(changed) && !menuCommands.has(name),'Menu label did not update');
+      assert(menuRecords.size===9,'Menu commands accumulated');
+      menuCommands.get(changed)();
+    }
+    menuCommands.get('Show Teams: No')();
+    assert(getComputedStyle(document.getElementById('owaTeamsBtn_container')).display!=='none','Teams cannot be restored');
+    menuCommands.get('Show Teams: Yes')();
+    const saved=structuredClone(stored.get('toolbarVisibility'));
+    menuValueListeners.get('toolbarVisibility')('toolbarVisibility',saved,{...saved,sync:true},true);
+    assert(menuCommands.has('Show Sync / Refresh: Yes') && getComputedStyle(document.getElementById('owaSyncButton_container')).display!=='none','Remote setting did not sync');
+    menuValueListeners.get('toolbarVisibility')('toolbarVisibility',null,saved,true);
+    menuCommands.get('< Back')();
+    assert(menuCommands.has('Toolbar >') && !menuCommands.has('Show Teams: No'),'Back did not restore folder');
+    menuCommands.get('Toolbar >')();assert(menuCommands.has('Show Sync / Refresh: No'),'Setting lost when folder reopened');
+    menuCommands.get('< Back')();
+  });
+  await test('Inbox button waits for navigation and runs hidden native Sync exactly once', async () => {
+    let synced=0;const sync=document.querySelector('#owaSyncButton_container button');sync.onclick=()=>synced++;
+    testLocation.pathname='/mail/archive';document.querySelector('#erin-apps-btn').click();await wait(200);
+    assert(synced===0,'Synced before reaching Inbox');
+    testLocation.pathname='/mail/inbox';sync.disabled=true;await wait(200);assert(synced===0,'Used disabled Sync');
+    sync.disabled=false;await wait(350);assert(synced===1,'Native Sync did not run once');
+    await wait(200);assert(synced===1,'Native Sync repeated');
+    document.querySelector('#owaHeaderButtonGroupRight_container').remove();sync.onclick=null;w.mount();
+  });
   await test('Initial load completes one full Inbox sweep without using My Day', () => {
     assert(!document.querySelector('[data-app-section="DrawerPane"]'),'My Day opened during the startup Inbox sweep');
     assert(w.complete,'Startup sweep did not complete');
