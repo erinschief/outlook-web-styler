@@ -18,6 +18,49 @@
   };
   await wait(1800); w.stopAutoScan();
   await test('Both full scripts start without exceptions', () => assert(w.root && window.styler && !errors.length, errors.join('; ') || 'Missing UI'));
+  await test('Toolbar Yes/No toggles live inside the Tampermonkey menu', () => {
+    const bar=document.getElementById('OwaTitleBar');
+    const ids=['owaTeamsBtn_container','owaTimePanelBtn_container','owaActivityFeedButton_container','owaSyncButton_container','owaSettingsBtn_container','owaOverflowMenuBtn_container'];
+    const group=document.createElement('div');group.id='owaHeaderButtonGroupRight_container';bar.appendChild(group);
+    for(const id of ids){const host=document.createElement('div');host.id=id;host.dataset.overflowItem='';const b=document.createElement('button');b.textContent=id;host.appendChild(b);group.appendChild(host);}
+    assert(getComputedStyle(document.getElementById('owaSyncButton_container')).display==='none','Sync is not hidden by default');
+    menuCommands.get('Toolbar >')();
+    assert(!document.querySelector('#erin-toolbar-settings'),'Unexpected page dialog');
+    const labels=['Teams','My Day','Notifications','Sync / Refresh','Settings','More options','Account / Profile'];
+    const keys=['teams','myday','notifications','sync','settings','more','account'];
+    assert([...menuCommands.keys()].filter(name=>name.startsWith('Show ')).length===7,'Missing toolbar toggles');
+    for(let i=0;i<labels.length;i++){
+      const name=[...menuCommands.keys()].find(name=>name.startsWith(`Show ${labels[i]}: `));
+      const original=name.endsWith('Yes');
+      menuCommands.get(name)();
+      assert(stored.get('toolbarVisibility')[keys[i]]===!original,'Setting not saved');
+      assert(document.documentElement.getAttribute(`data-erin-toolbar-${keys[i]}`)===(!original?'shown':'hidden'),'Visibility not updated');
+      const changed=`Show ${labels[i]}: ${original?'No':'Yes'}`;
+      assert(menuCommands.has(changed) && !menuCommands.has(name),'Menu label did not update');
+      assert(menuRecords.size===9,'Menu commands accumulated');
+      menuCommands.get(changed)();
+    }
+    menuCommands.get('Show Teams: No')();
+    assert(getComputedStyle(document.getElementById('owaTeamsBtn_container')).display!=='none','Teams cannot be restored');
+    menuCommands.get('Show Teams: Yes')();
+    const saved=structuredClone(stored.get('toolbarVisibility'));
+    menuValueListeners.get('toolbarVisibility')('toolbarVisibility',saved,{...saved,sync:true},true);
+    assert(menuCommands.has('Show Sync / Refresh: Yes') && getComputedStyle(document.getElementById('owaSyncButton_container')).display!=='none','Remote setting did not sync');
+    menuValueListeners.get('toolbarVisibility')('toolbarVisibility',null,saved,true);
+    menuCommands.get('< Back')();
+    assert(menuCommands.has('Toolbar >') && !menuCommands.has('Show Teams: No'),'Back did not restore folder');
+    menuCommands.get('Toolbar >')();assert(menuCommands.has('Show Sync / Refresh: No'),'Setting lost when folder reopened');
+    menuCommands.get('< Back')();
+  });
+  await test('Inbox button waits for navigation and runs hidden native Sync exactly once', async () => {
+    let synced=0;const sync=document.querySelector('#owaSyncButton_container button');sync.onclick=()=>synced++;
+    testLocation.pathname='/mail/archive';document.querySelector('#erin-apps-btn').click();await wait(200);
+    assert(synced===0,'Synced before reaching Inbox');
+    testLocation.pathname='/mail/inbox';sync.disabled=true;await wait(200);assert(synced===0,'Used disabled Sync');
+    sync.disabled=false;await wait(350);assert(synced===1,'Native Sync did not run once');
+    await wait(200);assert(synced===1,'Native Sync repeated');
+    document.querySelector('#owaHeaderButtonGroupRight_container').remove();sync.onclick=null;w.mount();
+  });
   await test('Initial load completes one full Inbox sweep without using My Day', () => {
     assert(!document.querySelector('[data-app-section="DrawerPane"]'),'My Day opened during the startup Inbox sweep');
     assert(w.complete,'Startup sweep did not complete');
@@ -160,6 +203,39 @@
     assert(w.parseClock('25:00')===null && w.parseClock('4:99 PM')===null,'Invalid clock accepted');
     assert(w.parseTimeRange('9:00 – 10:30 AM').end===630,'Range parsing');
     assert(w.parseDuration('1 hr 30 min')===90 && w.parseDuration('1.5 hours')===90,'Duration parsing');
+  });
+  await test('Compact subjects exclude categories; every task scrolls at the existing height', () => {
+    const saved=[...w.cache],savedTab=w.state.tab,savedTodo=w.state.todo;
+    const el=row('compact-subject','Search Committee Meeting');
+    const subject=el.querySelector('.TtcXM');subject.className='YVHQ3';
+    const line=document.createElement('div');line.className='IjzWp';
+    const tag=el.querySelector('.fui-Tag__primaryText');
+    const pill=document.createElement('span');pill.className='fui-Tag';pill.style.backgroundColor='rgb(240, 220, 200)';pill.appendChild(tag);
+    line.append(pill,subject);el.appendChild(line);
+    w.scrapeMessages();
+    assert(w.cache.get('compact-subject').subject==='Search Committee Meeting','Category became the subject');
+    assert(w.cache.get('compact-subject').categoryStyles[0].bg==='rgb(240, 220, 200)','Category color read from text instead of pill');
+    w.cache.clear();
+    for(let i=0;i<12;i++)w.cache.set(`all-${i}`,{id:`all-${i}`,subject:`Email ${i}`,sender:'Sender',categories:['Self: Review','Waiting on: reply'],date:null});
+    w.state.tab='todo';
+    for(const kind of ['self','waiting']){
+      w.state.todo=kind;w.state.todoExpanded=true;w.render();
+      const flow=w.root.querySelector('[data-flow]');
+      assert(w.root.querySelectorAll('.eiw-card').length===12,'Tasks were truncated');
+      assert(!w.root.querySelector('[data-action="todo-expand"]'),'Expansion button remains');
+      assert(Math.abs(flow.getBoundingClientRect().height-Math.min(355,innerHeight*.42))<2,'List height changed');
+      assert(flow.scrollHeight>flow.clientHeight,'List does not scroll');
+      flow.scrollTop=flow.scrollHeight;assert(flow.scrollTop>0,'Cannot reach later tasks');
+      const title=w.root.querySelector('[data-edit-title]');
+      assert(title.textContent==='Email 0' && title.isContentEditable,'Missing editable email title');
+      assert(w.root.querySelectorAll('.eiw-card:first-child .eiw-tag').length===2,'Missing category pills');
+      title.focus();title.textContent='My local title';title.blur();title.dispatchEvent(new FocusEvent('focusout',{bubbles:true}));w.render();
+      assert(w.root.querySelector('[data-edit-title]').textContent==='My local title','Local title was lost');
+      assert(w.cache.get('all-0').subject==='Email 0','Local edit changed email subject');
+      delete w.state.titleEdits['all-0'];
+    }
+    el.remove();w.cache.clear();for(const [id,item] of saved)w.cache.set(id,item);
+    w.state.tab=savedTab;w.state.todo=savedTodo;w.render();
   });
   await test('Pinned clock does not invent a date', () => {
     const el=document.createElement('div');el.innerHTML='<span>9:30 AM</span>';

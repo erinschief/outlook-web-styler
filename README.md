@@ -95,8 +95,7 @@ Open the printed local file URL in Chromium; it displays its own pass/fail resul
 
 - **Styler 0.74:** moves the multi-pane mail area 11 pixels right to expose the widget and Inbox left corners, preserving single-pane spacing.
 - **Styler 0.73:** finds the Promotions subject tag without relying on Outlook's generated label class and updates it immediately when virtualized inbox rows are recycled.
-- **Widgets 0.4.20:** displays unread numbers only from Outlook’s live Inbox folder source; clears the number when that source is unavailable instead of displaying a stale estimate. Sidebar arrivals and read changes update the collapsed toolbar without rebuilding widget content.
-- **Widgets 0.4.19:** retains the last displayed unread count when collapsed with no Inbox sidebar available, including zero and counts calculated from the conversation snapshot.
+- **Widgets 0.4.22:** displays unread numbers only from Outlook’s live Inbox folder source; clears the number when that source is unavailable instead of displaying a stale estimate. Sidebar arrivals and read changes update the collapsed toolbar without rebuilding widget content.
 - **Widgets 0.4.18:** slightly enlarges the unread summary while keeping its number larger and in the theme color.
 - **Widgets 0.4.17:** counts unique cached conversations instead of the sidebar’s message total; collapsed mode displays only the live unread count.
 - **Widgets 0.4.16:** keeps collapsed toolbar counts current from sidebar mutations without refreshing widget content; hides the collapsed conversation total when sidebar totals are unavailable.
@@ -132,3 +131,9 @@ Open the printed local file URL in Chromium; it displays its own pass/fail resul
 [MIT](LICENSE)
 
 
+
+### Toolbar visibility and inbox sync
+
+Open Tampermonkey while viewing Outlook, expand **Outlook Web Styler and QOL Improvements**, and choose **Toolbar >**. Click any **Show …: Yes/No** entry to toggle it directly in the extension menu: Teams, My Day, Notifications, Sync / Refresh, Settings, More options, and Account / Profile. Changes apply immediately and save in Tampermonkey for this browser. Teams, Sync, and More options are hidden by default; the other items remain visible. The toolbar menu remains accessible from Tampermonkey even when Outlook's Settings button is hidden.
+
+Clicking the top-left **Back to inbox** button returns to Mail and invokes Outlook's native Sync action once the Inbox is ready. Hiding Sync does not disable this action.
