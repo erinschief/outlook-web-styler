@@ -11,21 +11,20 @@ function load(values, from, to) {
   return c;
 }
 
-test('Header follows folder counts, retains their baseline when hidden, and avoids idle DOM writes', () => {
-  let folder = {unread:7,total:20}, writes=0;
-  const node = () => ({value:'',get textContent(){return this.value},set textContent(v){writes++;this.value=v}});
-  const values=[node(),node()], label=node();
+test('Header uses live unread counts only, clears stale counts, and avoids idle DOM writes', () => {
+  let folder={unread:7,total:20},writes=0;
+  const node=()=>({value:'',get textContent(){return this.value},set textContent(v){writes++;this.value=v}});
+  const values=[node(),node()],label=node();
   const summary={querySelectorAll:()=>values,querySelector:()=>label};
   const cache=new Map([['a',{unread:true}]]);
-  const c=load({root:{querySelector:()=>summary},state:{collapsed:false},cache,inboxFolderCounts:()=>folder,scanning:false,lastInboxCounts:null,lastSummaryUnread:null,countCacheSnapshot:null},'  function updateSummary(','  function advanceFocus(');
-  c.updateSummary();assert.deepEqual(values.map(x=>x.value),['7','1']);assert.equal(label.value,' conversations');
+  const c=load({root:{querySelector:()=>summary},state:{collapsed:false},cache,inboxFolderCounts:()=>folder,scanning:false},'  function updateSummary(','  function advanceFocus(');
+  c.updateSummary();assert.deepEqual(values.map(x=>x.value),['7','1']);
   const before=writes;c.updateSummary();assert.equal(writes,before);
-  c.state.collapsed=true;c.updateSummary();assert.equal(values[0].value,'7');
-  cache.get('a').unread=false;folder={unread:0,total:19};c.updateSummary();assert.equal(values[0].value,'0');
-  c.state.collapsed=false;folder=null;c.updateSummary();assert.equal(values[0].value,'0');
-  assert.equal(label.value,' conversations');assert.match(summary.title,/Last confirmed/);
-  cache.get('a').unread=true;c.updateSummary();assert.equal(values[0].value,'1');
-  cache.set('b',{unread:true});c.updateSummary();assert.deepEqual(values.map(x=>x.value),['2','2']);
+  folder=null;c.updateSummary();assert.equal(values[0].value,'—');
+  cache.set('b',{unread:true});c.updateSummary();assert.equal(values[0].value,'—');
+  c.state.collapsed=true;c.updateSummary();assert.equal(values[0].value,'—');
+  folder={unread:0,total:19};c.updateSummary();assert.equal(values[0].value,'0');
+  folder={unread:2,total:21};c.updateSummary();assert.equal(values[0].value,'2');
 });
 
 test('Conversation total uses unique conversation IDs instead of sidebar message totals', () => {
@@ -50,24 +49,18 @@ test('Collapsed counts use sidebar data without reading the conversation cache',
   const c=load({root:{querySelector:()=>summary},state:{collapsed:true},cache,inboxFolderCounts:()=>folder,scanning:false,lastInboxCounts:null,lastSummaryUnread:null,countCacheSnapshot:null},'  function updateSummary(','  function advanceFocus(');
   c.updateSummary();assert.deepEqual(values.map(x=>x.textContent),['10','']);assert.equal(totalGroup.hidden,true);
   folder={unread:0,total:203};c.updateSummary();assert.deepEqual(values.map(x=>x.textContent),['0','']);
-  folder=null;c.updateSummary();assert.equal(values[0].textContent,'0');assert.equal(totalGroup.hidden,true);
+  folder=null;c.updateSummary();assert.equal(values[0].textContent,'—');assert.equal(totalGroup.hidden,true);
   folder={unread:2,total:205};c.updateSummary();assert.equal(values[0].textContent,'2');assert.equal(totalGroup.hidden,true);
-  folder=null;c.lastInboxCounts=null;c.updateSummary();assert.equal(values[0].textContent,'2');
+  folder=null;c.updateSummary();assert.equal(values[0].textContent,'—');
 });
 
-test('Collapsing without a folder source retains the expanded unread count, including zero', () => {
-  const values=[{textContent:''},{textContent:''}], totalGroup={hidden:false};
+test('Unavailable sidebar never falls back to unread counts in the conversation cache', () => {
+  const values=[{textContent:''},{textContent:''}],totalGroup={hidden:false};
   const summary={querySelectorAll:()=>values,querySelector:selector=>selector==='.eiw-summary-total'?totalGroup:{textContent:''}};
-  const cache=new Map([['a',{unread:true}],['b',{unread:true}],['c',{unread:false}]]);
-  const c=load({root:{querySelector:()=>summary},state:{collapsed:false},cache,inboxFolderCounts:()=>null,scanning:false,lastInboxCounts:null,lastSummaryUnread:null,countCacheSnapshot:null},'  function updateSummary(','  function advanceFocus(');
-  c.updateSummary();assert.equal(values[0].textContent,'2');
-  c.state.collapsed=true;
-  cache.values=()=>{throw Error('Collapsed mode walked the cache')};
-  c.updateSummary();c.updateSummary();assert.equal(values[0].textContent,'2');assert.equal(totalGroup.hidden,true);
-  delete cache.values;cache.get('a').unread=false;cache.get('b').unread=false;
-  c.state.collapsed=false;c.updateSummary();assert.equal(values[0].textContent,'0');
-  c.state.collapsed=true;c.updateSummary();assert.equal(values[0].textContent,'0');
-  c.lastSummaryUnread=null;c.updateSummary();assert.equal(values[0].textContent,'—');
+  const cache={size:59,values(){throw Error('Unread fallback walked the cache')}};
+  const c=load({root:{querySelector:()=>summary},state:{collapsed:false},cache,inboxFolderCounts:()=>null,scanning:false},'  function updateSummary(','  function advanceFocus(');
+  c.updateSummary();assert.deepEqual(values.map(x=>x.textContent),['—','59']);
+  c.state.collapsed=true;c.updateSummary();assert.equal(values[0].textContent,'—');assert.equal(totalGroup.hidden,true);
 });
 
 test('Sidebar mutation bursts queue one count-only update and pause in hidden tabs', () => {

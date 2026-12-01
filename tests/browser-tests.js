@@ -113,14 +113,14 @@
     assert(w.root.querySelector('.eiw-summary-total').hidden,'Collapsed toolbar showed a conversation total');
     w.root.querySelector('[data-action="collapse"]').click();assert(count()==='5','Expanding changed count source');
     w.state.todo='self';w.state.tab='timeline';w.render();folder.remove();await wait(200);
-    assert(count()==='5' && w.root.querySelector('.eiw-summary').title.includes('Last confirmed'),'Lost the Inbox baseline when My Day hid folder totals');
+    assert(count()==='—','Kept a stale unread count after sidebar removal');
     w.root.querySelector('[data-action="collapse"]').click();
     const live=document.querySelector('[data-convid="live"]');live.setAttribute('aria-label','Unread');await wait(200);
-    assert(count()==='5','Collapsed mode changed the last confirmed sidebar count');
+    assert(count()==='—','Collapsed mode showed a stale count');
     assert(!w.cache.get('live').unread,'Collapsed mode scraped message rows');
     assert(w.root.querySelector('.eiw-summary-total').hidden,'Collapsed mode showed an unavailable total');
     assert(!w.root.querySelector('.eiw-panel').hasChildNodes(),'Collapsed mode rendered a hidden panel');
-    live.setAttribute('aria-label','Read');await wait(200);assert(count()==='5','Tracked count did not restore after marking read');
+    live.setAttribute('aria-label','Read');await wait(200);assert(count()==='—','Used a partial row change as a live unread total');
     w.root.querySelector('[data-action="collapse"]').click();
     folder.title='Inbox - 20 items (1 unread)';folder.setAttribute('aria-selected','true');document.getElementById('fixture').appendChild(folder);
     live.setAttribute('aria-label','Unread');await wait(200);assert(count()==='1','Final-unread fixture did not establish its folder baseline');
@@ -128,17 +128,21 @@
     assert(count()==='0','Header retained one unread when Outlook removed the zero-unread suffix');
     folder.remove();
   });
-  await test('Collapsed count survives without a folder sidebar baseline', async () => {
-    // Reset the account scope so no earlier folder-count baseline can mask this case.
-    const control=document.querySelector('#owa-me-control-container'),original=control.title;
-    control.title='collapsed-count@example.com';w.syncAccount();w.mount();w.stopAutoScan();
-    w.state.collapsed=false;w.render();w.mount();
-    const unread=()=>w.root.querySelector('.eiw-summary b').textContent;
-    const before=unread();assert(before!=='—','Expanded count was unavailable');
-    w.state.collapsed=true;w.render();w.mount();
-    assert(unread()===before,'Collapsing lost the cached unread count');
-    assert(w.root.querySelector('.eiw-summary-total').hidden,'Collapsed total was visible');
-    control.title=original;w.syncAccount();w.mount();w.stopAutoScan();w.state.collapsed=false;w.render();
+  await test('Collapsed observer tracks arrivals and read changes without rebuilding, and clears unavailable counts', async () => {
+    w.state.collapsed=true;w.render();
+    const folder=document.createElement('div');folder.setAttribute('role','treeitem');folder.setAttribute('aria-selected','true');folder.title='Inbox - 204 items (10 unread)';
+    const shell=w.root.querySelector('.eiw-shell'),cacheBefore=[...w.cache.keys()].join('|');
+    const count=()=>w.root.querySelector('.eiw-summary b').textContent;
+    assert(count()==='—','Displayed cached count with no sidebar');
+    document.getElementById('fixture').appendChild(folder);await wait(200);assert(count()==='10','Observer missed added Inbox');
+    folder.title='Inbox - 205 items (11 unread)';await wait(200);assert(count()==='11','Observer missed new unread arrival');
+    folder.title='Inbox - 205 items (10 unread)';await wait(200);assert(count()==='10','Observer missed marking read');
+    folder.title='Inbox - 205 items';await wait(200);assert(count()==='0','Observer missed zero unread');
+    folder.title='Inbox - 205 items (4 unread)';await wait(200);assert(count()==='4','Observer missed restored unread');
+    folder.remove();await wait(200);assert(count()==='—','Source removal left stale number');
+    assert(shell===w.root.querySelector('.eiw-shell'),'Count-only updates rebuilt widget');
+    assert(cacheBefore===[...w.cache.keys()].join('|'),'Collapsed updates changed conversation cache');
+    w.state.collapsed=false;w.render();
   });
   await test('Schedule cache does not refresh while another widget tab is active', async () => {
     w.state.tab='timeline';w.render();document.getElementById('my-day').click();
