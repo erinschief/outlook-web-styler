@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Outlook Inbox Widgets
 // @namespace    https://github.com/erinschief/outlook-web-styler
-// @version      0.4.22
+// @version      0.4.23
 // @description  Collapsible personal-inbox widgets for unread mail, today's schedule, focus sessions, and Self/Waiting categories.
 // @author       Erin
 // @icon         data:image/png;base64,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
@@ -69,6 +69,8 @@
   let initialRefreshDone = false;
   let scheduleRefreshGeneration = 0;
   let scheduleRefreshOpenedMyDay = false;
+  let lastInboxCounts = null;
+  let countCacheSnapshot = null;
   let pendingBlock = null;
   let focus = { part: 0, elapsed: 0, running: false, finished: false, last: 0 };
   const PARTS = [
@@ -175,6 +177,7 @@
     activeDrag?.(); pendingBlock = null; renderPending = false; resizeObserver?.disconnect();
     scanGeneration++;
     cache.clear(); scannedScroller = null; scanComplete = false; scanGroup = ''; scanGroupOrder = [];
+    lastInboxCounts = null; countCacheSnapshot = null;
     initialRefreshQueued = false; initialRefreshDone = false;
     scheduleRefreshGeneration++; scheduleRefreshOpenedMyDay = false;
     if (root) { root.remove(); root = null; }
@@ -729,7 +732,7 @@
       observedScroller = scroller;
       scroller?.addEventListener('scroll', onListScroll, { passive: true });
     }
-    // Collapsed mode reads only the sidebar totals; leave the conversation cache alone.
+    if (scrape && state.collapsed) checkCollapsedCounts();
     const messagesChanged = scrape && !state.collapsed && !scanning ? scrapeMessages() : false;
     const scheduleChanged = scrape && !state.collapsed && state.tab === 'schedule' ? scrapeMyDay() : false;
     // Counts update in place even while an editor or drag defers panel replacement.
@@ -739,6 +742,19 @@
     if (created && !state.collapsed && state.tab === 'schedule') void refreshScheduleFromMyDay();
     // After the one startup traversal, background updates never move Outlook's list.
   }
+  function checkCollapsedCounts() {
+    if (!state.collapsed || document.hidden || scanning || !widgetContext()) return;
+    let discovered = false;
+    for (const row of messageList()?.querySelectorAll('[role="option"][data-convid]') || []) {
+      const item = cache.get(row.dataset.convid);
+      if (!item) { discovered = true; continue; }
+      item.unread = !!row.querySelector('button[title="Mark as read"],button[aria-label="Mark as read"]') ||
+        /^Unread\b/i.test(row.getAttribute('aria-label') || '');
+    }
+    // Parse the visible rows fully only when a new conversation needs adding.
+    if (discovered) scrapeMessages();
+  }
+
   function onListScroll() {
     if (scanning) return;
     lastUserScroll = Date.now();
@@ -820,6 +836,8 @@
       }
       if (completed && valid()) {
         cache.clear(); for (const [id, item] of orderByOutlookGroups(scanTarget, scanGroupOrder)) cache.set(id, item);
+        // A completed sweep discovers old conversations as well as new arrivals.
+        countCacheSnapshot = { total: cache.size, unread: [...cache.values()].filter(x => x.unread).length };
         scannedScroller = scroller; scanComplete = true; scanProgress = 100;
         pruneState();
       }
@@ -848,10 +866,32 @@
     const summary = root?.querySelector('.eiw-summary');
     if (!summary) return;
     const folderCounts = inboxFolderCounts();
-    // Only Outlook's live folder source can supply the unread count. A cached or
-    // last-confirmed count can miss off-screen arrivals/read changes, so omit it.
-    const unread = folderCounts?.unread ?? null;
-    const total = state.collapsed ? null : items.size;
+    // Restore v0.4.21's folder / tracked / cached count sources. The collapsed
+    // checker updates visible read flags without rebuilding the widget panel.
+    let cachedUnread = 0;
+    for (const item of items.values()) if (item.unread) cachedUnread++;
+    const snapshot = { total: items.size, unread: cachedUnread };
+    let counts = folderCounts;
+    let sourceMode = 'folder';
+    if (folderCounts) {
+      lastInboxCounts = { ...folderCounts };
+      countCacheSnapshot = snapshot;
+    } else if (lastInboxCounts) {
+      if (snapshot && countCacheSnapshot) {
+        const total = Math.max(0, lastInboxCounts.total + snapshot.total - countCacheSnapshot.total);
+        const unread = Math.max(0, Math.min(total, lastInboxCounts.unread + snapshot.unread - countCacheSnapshot.unread));
+        lastInboxCounts = { total, unread };
+      }
+      countCacheSnapshot = snapshot;
+      counts = lastInboxCounts;
+      sourceMode = 'tracked';
+    } else {
+      counts = snapshot || { unread: null, total: null };
+      countCacheSnapshot = snapshot;
+      sourceMode = 'cache';
+    }
+    const { unread } = counts;
+    const total = snapshot?.total;
     const values = summary.querySelectorAll('b');
     const unreadLabel = unread === null ? '—' : String(unread);
     if (values[0] && values[0].textContent !== unreadLabel) values[0].textContent = unreadLabel;
@@ -862,8 +902,9 @@
     const source = summary.querySelector('.eiw-count-source');
     const sourceLabel = ' conversations';
     if (source && source.textContent !== sourceLabel) source.textContent = sourceLabel;
-    const countLabel = folderCounts ? 'Live unread count from the Inbox folder'
-      : 'Live Inbox unread count unavailable; no cached estimate shown';
+    const countLabel = sourceMode === 'folder' ? 'Live unread count from the Inbox folder' : sourceMode === 'tracked'
+      ? 'Last confirmed unread count, updated from visible changes while Outlook hides folder totals'
+      : 'Folder totals unavailable; counts cover cached conversations only';
     const label = state.collapsed ? countLabel : `${countLabel}. Conversation total counts cached Inbox conversations. ${scanning ? `Scanning current view: ${scanProgress}%` : 'Visible conversations update automatically; full refresh reconciles off-screen changes in the current view'}`;
     if (summary.title !== label) summary.title = label;
   }
@@ -1023,7 +1064,7 @@
     else { themeDirty = true; const ended = advanceFocus(); if (ended) save(); mount(); if (state.tab === 'focus') render(); }
   });
   window.addEventListener('pagehide', () => { advanceFocus(); flushSave(); });
-  // A low-frequency fallback handles Outlook pushState navigation and account-control replacement.
+  // The five-second fallback also runs the collapsed unread checker when mutations are missed.
   setInterval(() => {
     if (document.hidden || scanning) return;
     mount();
