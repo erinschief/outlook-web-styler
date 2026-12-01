@@ -128,6 +128,18 @@
     assert(count()==='0','Header retained one unread when Outlook removed the zero-unread suffix');
     folder.remove();
   });
+  await test('Collapsed count survives without a folder sidebar baseline', async () => {
+    // Reset the account scope so no earlier folder-count baseline can mask this case.
+    const control=document.querySelector('#owa-me-control-container'),original=control.title;
+    control.title='collapsed-count@example.com';w.syncAccount();w.mount();w.stopAutoScan();
+    w.state.collapsed=false;w.render();w.mount();
+    const unread=()=>w.root.querySelector('.eiw-summary b').textContent;
+    const before=unread();assert(before!=='—','Expanded count was unavailable');
+    w.state.collapsed=true;w.render();w.mount();
+    assert(unread()===before,'Collapsing lost the cached unread count');
+    assert(w.root.querySelector('.eiw-summary-total').hidden,'Collapsed total was visible');
+    control.title=original;w.syncAccount();w.mount();w.stopAutoScan();w.state.collapsed=false;w.render();
+  });
   await test('Schedule cache does not refresh while another widget tab is active', async () => {
     w.state.tab='timeline';w.render();document.getElementById('my-day').click();
     const drawer=document.querySelector('[data-app-section="DrawerPane"]'),content=drawer.querySelector('[data-test-schedule]');
