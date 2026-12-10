@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name         Outlook Web Styler and QOL Improvements
-// @version      0.77
+// @version      0.78
 // @description  Outlook web: configurable header buttons, inbox sync, hidden left rail and app launcher; adds a collapsible apps menu (Mail/Calendar/To Do) in the top bar; floating full-width layout.
 // @author       Erin
 // @match        https://outlook.office.com/*
@@ -460,12 +460,38 @@
     }
   `);
 
-    const ICONS = {
-        grid: '<svg viewBox="0 0 20 20"><rect x="2.5" y="2.5" width="15" height="15" rx="4"/><rect x="6" y="6" width="3" height="3" rx=".8"/><rect x="11" y="6" width="3" height="3" rx=".8"/><rect x="6" y="11" width="3" height="3" rx=".8"/><rect x="11" y="11" width="3" height="3" rx=".8"/></svg>',
-        Mail: '<svg viewBox="0 0 20 20"><rect x="2.5" y="4.5" width="15" height="11" rx="2"/><path d="M3 6.5l7 5 7-5"/></svg>',
-        Calendar: '<svg viewBox="0 0 20 20"><rect x="3" y="4.5" width="14" height="12" rx="2"/><path d="M3 8.5h14M7 2.5v3M13 2.5v3"/></svg>',
-        'To Do': '<svg viewBox="0 0 20 20"><rect x="3" y="3" width="14" height="14" rx="3.5"/><path d="M7 10l2.2 2.2L13.2 8"/></svg>',
+    const ICON_SHAPES = {
+        grid: [
+            ['rect', { x: '2.5', y: '2.5', width: '15', height: '15', rx: '4' }],
+            ['rect', { x: '6', y: '6', width: '3', height: '3', rx: '.8' }],
+            ['rect', { x: '11', y: '6', width: '3', height: '3', rx: '.8' }],
+            ['rect', { x: '6', y: '11', width: '3', height: '3', rx: '.8' }],
+            ['rect', { x: '11', y: '11', width: '3', height: '3', rx: '.8' }],
+        ],
+        Mail: [
+            ['rect', { x: '2.5', y: '4.5', width: '15', height: '11', rx: '2' }],
+            ['path', { d: 'M3 6.5l7 5 7-5' }],
+        ],
+        Calendar: [
+            ['rect', { x: '3', y: '4.5', width: '14', height: '12', rx: '2' }],
+            ['path', { d: 'M3 8.5h14M7 2.5v3M13 2.5v3' }],
+        ],
+        'To Do': [
+            ['rect', { x: '3', y: '3', width: '14', height: '14', rx: '3.5' }],
+            ['path', { d: 'M7 10l2.2 2.2L13.2 8' }],
+        ],
     };
+    function createIcon(name) {
+        const ns = 'http://www.w3.org/2000/svg';
+        const svg = document.createElementNS(ns, 'svg');
+        svg.setAttribute('viewBox', '0 0 20 20');
+        for (const [tag, attrs] of ICON_SHAPES[name] || []) {
+            const el = document.createElementNS(ns, tag);
+            for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+            svg.appendChild(el);
+        }
+        return svg;
+    }
     const getSharedMailbox = () => {
         const saved = GM_getValue('sharedMailbox', {});
         return {
@@ -1273,8 +1299,9 @@ async function openSharedMailboxInbox() {
             btn.setAttribute('aria-haspopup', 'true');
             // Two icons stacked in one grid cell (inline styles, so this never depends on a selector matching):
             // the boxes, and a mail icon that fades in over them on click.
-            btn.innerHTML = ICONS.grid + ICONS.Mail;
-            const [gridSvg, mailSvg] = btn.querySelectorAll('svg');
+            const gridSvg = createIcon('grid');
+            const mailSvg = createIcon('Mail');
+            btn.append(gridSvg, mailSvg);
             gridSvg.classList.add('grid'); mailSvg.classList.add('mail');
             for (const sv of [gridSvg, mailSvg]) sv.style.cssText += ';grid-area:1/1;transition:transform .25s ease,opacity .15s ease';
             mailSvg.style.opacity = '0'; mailSvg.style.pointerEvents = 'none';
@@ -1312,7 +1339,7 @@ async function openSharedMailboxInbox() {
                 b.dataset.for = id;
                 b.dataset.tip = label;
                 b.setAttribute('aria-label', label);
-                b.innerHTML = isSharedMailbox ? ICONS.Mail : ICONS[id];
+                b.append(createIcon(isSharedMailbox ? 'Mail' : id));
 
                 const openSeparate = () => window.open(appUrl, '_blank', 'noopener');
                 b.addEventListener('auxclick', (event) => {
