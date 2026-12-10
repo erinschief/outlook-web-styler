@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name         Outlook Web Styler and QOL Improvements
-// @version      0.76
+// @version      0.77
 // @description  Outlook web: configurable header buttons, inbox sync, hidden left rail and app launcher; adds a collapsible apps menu (Mail/Calendar/To Do) in the top bar; floating full-width layout.
 // @author       Erin
 // @match        https://outlook.office.com/*
@@ -121,7 +121,7 @@
 
     /* Size the header group to its visible buttons instead of Outlook's stale overflow slots.
        Per-item visibility is applied separately from the saved Tampermonkey settings. */
-    div:has(> #owaHeaderButtonGroupRight_container) {
+    #OwaTitleBar div:has(> #owaHeaderButtonGroupRight_container) {
       flex: 0 0 auto !important; width: auto !important;
       min-width: 0 !important; max-width: none !important; margin-right: 0 !important;
     }
@@ -274,9 +274,9 @@
     }
 
     /* Person hover card (Live Persona Card): hidden while you are typing, so brushing a name does not pop it up.
-       Its content sits in a slotted <div slot="background">; the host is that div's parent. Pure CSS off a flag
-       that JS sets on keystrokes in an editable field and clears 2s after the last one, so it comes back on its own. */
-    html:is([data-erin-typing], [data-erin-menu]) *:has(> [slot="background"] [data-testid="lpc-card-content"]),
+       Its content sits in a slotted <div slot="background">; JS tags that host with data-erin-lpc-host when mounted
+       so we avoid a universal *:has(...) selector across the whole DOM on every keystroke. */
+    html:is([data-erin-typing], [data-erin-menu]) [data-erin-lpc-host],
     html:is([data-erin-typing], [data-erin-menu]) [data-testid="lpc-card-content"] { display: none !important; }
 
     /* Sort button ("By Date"): reuse an exact clone of Outlook's native Fluent icon whenever Outlook
@@ -328,9 +328,9 @@
     /* Search: Outlook swaps the field for an icon below ~718px of header width. Keep a field-looking
        control instead (the same collapsed button, restyled), centered in the bar; clicking still runs
        Outlook's own expand. JS supplies --erin-search-shift to center it on the whole title bar. */
-    div:has(> div > #owaBranding_container):has(#searchBoxColumnContainerId > button[role="menuitem"])
+    #OwaTitleBar div:has(> div > #owaBranding_container):has(#searchBoxColumnContainerId > button[role="menuitem"])
       > div:has(> #owaBranding_container) { flex: 0 0 auto !important; min-width: 0 !important; }
-    div:has(> #searchBoxColumnContainerId > button[role="menuitem"]) {
+    #OwaTitleBar div:has(> #searchBoxColumnContainerId > button[role="menuitem"]) {
       flex: 1 1 0 !important; min-width: 0 !important; justify-content: center !important;
     }
     #searchBoxColumnContainerId:has(> button[role="menuitem"]) {
@@ -363,7 +363,7 @@
       from { clip-path: inset(6px var(--erin-sx-ir, 0px) 6px var(--erin-sx-il, 0px) round var(--erin-radius)); }
       to   { clip-path: inset(0 0 0 0 round 0); }
     }
-    html[data-erin-sx] div:has(> #searchBoxColumnContainerId [role="search"][aria-expanded="true"]),
+    html[data-erin-sx] #OwaTitleBar div:has(> #searchBoxColumnContainerId [role="search"][aria-expanded="true"]),
     html[data-erin-sx] .x8k1J.kDnI3.FJmRM, html[data-erin-sx] [data-erin-compact] {
       animation: erin-search-reveal .2s cubic-bezier(.2, .8, .2, 1);
     }
@@ -602,11 +602,40 @@ async function openSharedMailboxInbox() {
     inbox?.click();
 }
 
+    // Batch root CSS variable / dataset writes during build() so interleaved reads don't thrash layout.
+    let batchingRoot = false;
+    const queuedRootVars = new Map();
+    const queuedRootData = new Map();
+    function setRootVar(k, v) {
+        if (batchingRoot) { queuedRootVars.set(k, v); return; }
+        const root = document.documentElement;
+        if (v === null) root.style.removeProperty(k);
+        else if (root.style.getPropertyValue(k) !== v) root.style.setProperty(k, v);
+    }
+    function setRootData(k, v) {
+        if (batchingRoot) { queuedRootData.set(k, v); return; }
+        const root = document.documentElement;
+        if (v === null) { if (k in root.dataset) delete root.dataset[k]; }
+        else if (root.dataset[k] !== v) root.dataset[k] = v;
+    }
+    function flushRootBatch() {
+        const root = document.documentElement;
+        for (const [k, v] of queuedRootVars) {
+            if (v === null) root.style.removeProperty(k);
+            else if (root.style.getPropertyValue(k) !== v) root.style.setProperty(k, v);
+        }
+        queuedRootVars.clear();
+        for (const [k, v] of queuedRootData) {
+            if (v === null) { if (k in root.dataset) delete root.dataset[k]; }
+            else if (root.dataset[k] !== v) root.dataset[k] = v;
+        }
+        queuedRootData.clear();
+    }
+
     // Track the color of the ribbon's "New mail" button so the flyout follows the theme.
     const isClear = (c) => !c || c === 'transparent' || /rgba\(.*,\s*0\)$/.test(c);
     let storedBrand = null;
     function syncBrand() {
-        const root = document.documentElement;
         let bg, fg;
         const nm = document.querySelector('button[label="New mail"]');
         if (nm && !nm.matches(':hover, :active')) {
@@ -624,12 +653,12 @@ async function openSharedMailboxInbox() {
             }
         }
         if (bg) {
-            if (root.style.getPropertyValue('--erin-brand') !== bg) root.style.setProperty('--erin-brand', bg);
+            setRootVar('--erin-brand', bg);
             if (storedBrand !== bg) {
                 try { localStorage.setItem('erin-brand', bg); storedBrand = bg; } catch (e) {}
             }
         }
-        if (fg && root.style.getPropertyValue('--erin-brand-fg') !== fg) root.style.setProperty('--erin-brand-fg', fg);
+        if (fg) setRootVar('--erin-brand-fg', fg);
     }
     // Paint last-known color immediately on load to avoid a green flash.
     try {
@@ -726,17 +755,15 @@ async function openSharedMailboxInbox() {
     }
 
     function syncToast() {
-        const root = document.documentElement;
-        const set = (k, v) => { if (root.style.getPropertyValue(k) !== v) root.style.setProperty(k, v); };
         const card = document.querySelector('[data-app-section="MessageList"] [role="complementary"]');
         const r = card?.getBoundingClientRect();
         const pad = 20; // px of inset from the list's left/right edges
         if (r && r.width > 160) {
-            set('--erin-toast-left', Math.round(r.left + pad) + 'px');
-            set('--erin-toast-width', Math.round(r.width - 2 * pad) + 'px');
+            setRootVar('--erin-toast-left', Math.round(r.left + pad) + 'px');
+            setRootVar('--erin-toast-width', Math.round(r.width - 2 * pad) + 'px');
         } else {
-            root.style.removeProperty('--erin-toast-left');
-            root.style.removeProperty('--erin-toast-width');
+            setRootVar('--erin-toast-left', null);
+            setRootVar('--erin-toast-width', null);
         }
     }
 
@@ -758,25 +785,22 @@ async function openSharedMailboxInbox() {
         const btn = document.querySelector('button[aria-label$="navigation pane"]');
         const r = btn?.getBoundingClientRect();
         if (!r || !r.width) return;
-        const root = document.documentElement;
-        const set = (k, v) => { if (root.style.getPropertyValue(k) !== v) root.style.setProperty(k, v); };
-        set('--erin-ham-left', Math.round(r.left) + 'px');
-        set('--erin-ham-top', Math.round(r.top) + 'px');
-        set('--erin-ham-w', Math.round(r.width) + 'px');
-        set('--erin-ham-h', Math.round(r.height) + 'px');
+        setRootVar('--erin-ham-left', Math.round(r.left) + 'px');
+        setRootVar('--erin-ham-top', Math.round(r.top) + 'px');
+        setRootVar('--erin-ham-w', Math.round(r.width) + 'px');
+        setRootVar('--erin-ham-h', Math.round(r.height) + 'px');
     }
 
     function syncSearchCenter() {
-        const root = document.documentElement;
         const box = document.getElementById('searchBoxColumnContainerId');
         const slot = box?.querySelector(':scope > button[role="menuitem"]') ? box.parentElement : null;
         const bar = document.getElementById('OwaTitleBar');
-        if (!slot || !bar) { root.style.removeProperty('--erin-search-shift'); return; }
+        if (!slot || !bar) { setRootVar('--erin-search-shift', null); return; }
         const sr = slot.getBoundingClientRect(), br = bar.getBoundingClientRect();
         const slack = Math.max(0, (sr.width - Math.min(380, sr.width)) / 2);
         const want = br.left + br.width / 2 - (sr.left + sr.width / 2);
         const v = Math.round(Math.max(-slack, Math.min(slack, want))) + 'px';
-        if (root.style.getPropertyValue('--erin-search-shift') !== v) root.style.setProperty('--erin-search-shift', v);
+        setRootVar('--erin-search-shift', v);
     }
 
     // Stack separate toasters so a newer toast never covers an older one (e.g. "Message sent" + "Archived").
@@ -1004,6 +1028,7 @@ async function openSharedMailboxInbox() {
         delete document.documentElement.dataset.erinFileDrag;
     }, true);
 
+    let lastClick = null;
     function positionedRoot(menu) {
         for (let e = menu; e && e !== document.body; e = e.parentElement) {
             const p = getComputedStyle(e).position;
@@ -1054,26 +1079,29 @@ async function openSharedMailboxInbox() {
     // behaviour must not fire, because opening a person card / tooltip elsewhere takes focus and light-dismisses
     // the menu. Hover events are swallowed in the capture phase unless they are inside a menu (or our own UI).
     // CSS :hover is unaffected, so highlights still work. data-erin-menu also hides an already-open person card.
-    let menuAt = 0, menuVal = false;
+    let menuVal = false;
     function anyMenuOpen() {
-        const now = performance.now();
-        if (now - menuAt > 100) {
-            menuAt = now;
-            const v = [...document.querySelectorAll('[role="menu"]')].some((m) => { const r = m.getBoundingClientRect(); return r.width > 0 && r.height > 0; });
-            if (v !== menuVal) {
-                menuVal = v;
-                const root = document.documentElement;
-                if (v) root.dataset.erinMenu = '1'; else delete root.dataset.erinMenu;
-            }
+        const menus = document.querySelectorAll('[role="menu"]');
+        const v = menus.length > 0 && [...menus].some((m) => { const r = m.getBoundingClientRect(); return r.width > 0 && r.height > 0; });
+        if (v !== menuVal) {
+            menuVal = v;
+            setRootData('erinMenu', v ? '1' : null);
         }
         return menuVal;
     }
     for (const type of ['mouseover', 'mouseout', 'mousemove']) {
         document.addEventListener(type, (e) => {
-            if (!anyMenuOpen()) return;
+            if (!menuVal) return;
             if (e.target.closest?.('[role="menu"], #erin-apps-panel, #erin-apps-btn')) return;
             e.stopPropagation();
         }, true);
+    }
+
+    function tagPersonaCards(root = document) {
+        for (const card of within(root, '[data-testid="lpc-card-content"]')) {
+            const host = card.closest('[slot="background"]')?.parentElement;
+            if (host && !host.hasAttribute('data-erin-lpc-host')) host.setAttribute('data-erin-lpc-host', '');
+        }
     }
 
     // ---- Search menus (Categories, Move to) -------------------------------------------------------------
@@ -1099,7 +1127,11 @@ async function openSharedMailboxInbox() {
         const t = e.target;
         if (t instanceof HTMLInputElement && t.closest('[role="menu"]')) watch = { menu: t.closest('[role="menu"]'), lastTyped: now };
     }, true);
-    document.addEventListener('mousedown', () => { intentUntil = Date.now() + 700; guardUntil = 0; }, true);
+    document.addEventListener('mousedown', (e) => {
+        const now = Date.now();
+        intentUntil = now + 700; guardUntil = 0;
+        if (e.target instanceof Element) lastClick = { t: now, r: e.target.getBoundingClientRect() };
+    }, true);
     document.addEventListener('focusout', (e) => {
         const inp = e.target;
         if (!(inp instanceof HTMLInputElement) || !inp.closest('[role="menu"]')) return;
@@ -1167,58 +1199,61 @@ async function openSharedMailboxInbox() {
 
     // Tag only the direct #mainApp child that actually contains the open right-side DrawerPane.
     function syncDrawerPane() {
-        const root = document.documentElement;
         const main = document.getElementById('mainApp');
-        if (!main) { delete root.dataset.erinDrawer; root.style.removeProperty('--erin-drawer-width'); return; }
+        if (!main) { setRootData('erinDrawer', null); setRootVar('--erin-drawer-width', null); return; }
         const drawer = main.querySelector('[data-app-section="DrawerPane"]');
         const oldHost = main.querySelector(':scope > [data-erin-drawer-host]');
         if (!drawer) {
             oldHost?.removeAttribute('data-erin-drawer-host');
-            delete root.dataset.erinDrawer; root.style.removeProperty('--erin-drawer-width'); return;
+            setRootData('erinDrawer', null); setRootVar('--erin-drawer-width', null); return;
         }
         let host = drawer;
         while (host.parentElement && host.parentElement !== main) host = host.parentElement;
         if (host.parentElement !== main) {
             oldHost?.removeAttribute('data-erin-drawer-host');
-            delete root.dataset.erinDrawer; root.style.removeProperty('--erin-drawer-width'); return;
+            setRootData('erinDrawer', null); setRootVar('--erin-drawer-width', null); return;
         }
         if (oldHost && oldHost !== host) oldHost.removeAttribute('data-erin-drawer-host');
-        host.setAttribute('data-erin-drawer-host', ''); root.dataset.erinDrawer = 'open';
+        if (!host.hasAttribute('data-erin-drawer-host')) host.setAttribute('data-erin-drawer-host', '');
+        setRootData('erinDrawer', 'open');
         const drawerRect = drawer.getBoundingClientRect(), hostRect = host.getBoundingClientRect();
         let width = drawerRect.width || hostRect.width;
         if (!width || width < 180) {
-            const token = getComputedStyle(root).getPropertyValue('--flexPaneWidth').trim();
+            const token = getComputedStyle(document.documentElement).getPropertyValue('--flexPaneWidth').trim();
             width = parseFloat(token) || 320;
         }
         width = Math.max(240, Math.min(Math.round(width), Math.max(240, innerWidth - 320)));
-        const value = width + 'px';
-        if (root.style.getPropertyValue('--erin-drawer-width') !== value) root.style.setProperty('--erin-drawer-width', value);
+        setRootVar('--erin-drawer-width', width + 'px');
     }
 
     function tagLayout() {
         if (!document.querySelector('[data-app-section="MessageList"]')) return;
         const pane = document.querySelector('[data-app-section="MailReadCompose"]');
         const v = (pane ? pane.getBoundingClientRect().width : 0) < 2 ? 'list' : 'multi';
-        const root = document.documentElement;
-        if (root.dataset.erinLayout !== v) root.dataset.erinLayout = v;
+        setRootData('erinLayout', v);
     }
 
     let appsEvents = null;
     function build() {
-        syncBrand();
-        tagBar();
-        tagLayout();
-        syncSortIcon();
-        syncDrawerPane();
-        syncToast();
-        syncHamburger();
-        anyMenuOpen();
-        checkSearchMenu();
-        tagHeaderTips();
-        syncSearchCenter();
-        syncSearchOpen();
-        stackToasts();
-        hideSenderCategories();
+        batchingRoot = true;
+        try {
+            syncBrand();
+            tagBar();
+            tagLayout();
+            syncSortIcon();
+            syncDrawerPane();
+            syncToast();
+            syncHamburger();
+            anyMenuOpen();
+            checkSearchMenu();
+            tagHeaderTips();
+            syncSearchCenter();
+            syncSearchOpen();
+            stackToasts();
+        } finally {
+            batchingRoot = false;
+            flushRootBatch();
+        }
         const waffle = document.getElementById('owaAppLauncherBtn_container');
         if (!waffle || !document.getElementById('LeftRail')) return;
 
@@ -1480,7 +1515,10 @@ async function openSharedMailboxInbox() {
                     (node.matches?.(shellSelector) || node.querySelector?.(shellSelector));
                 if (relevantAttrTarget(mutation.target) || added.some(significant) || removed.some(significant)) needsBuild = true;
                 for (const node of added) {
-                    hideSenderCategories(node);
+                    if (node.closest?.('[data-app-section="MessageList"]') || node.matches?.('[data-app-section="MessageList"]') || node.querySelector?.('[data-app-section="MessageList"]')) {
+                        hideSenderCategories(node);
+                    }
+                    if (typeof tagPersonaCards === 'function') tagPersonaCards(node);
                     checkAddedMenus(node); checkAddedDropTargets(node);
                     removeDeleteMenuItems(node); hideNeverDeleteRetention(node);
                     signInScopes.add(node.closest('[role="group"]') || node);
@@ -1512,6 +1550,7 @@ async function openSharedMailboxInbox() {
         clickSessionExpiredSignIn();
         hideSenderCategories();
         hideNeverDeleteRetention();
+        tagPersonaCards();
     });
 
     // Copilot's function to remove "Delete" menu items

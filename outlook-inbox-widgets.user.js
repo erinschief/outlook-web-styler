@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Outlook Inbox Widgets
 // @namespace    https://github.com/erinschief/outlook-web-styler
-// @version      0.4.23
+// @version      0.4.24
 // @description  Collapsible personal-inbox widgets for unread mail, today's schedule, focus sessions, and Self/Waiting categories.
 // @author       Erin
 // @icon         data:image/png;base64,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
@@ -56,6 +56,10 @@
   let geometryFrame = 0;
   let themeDirty = true;
   let lastMinute = '';
+  let lastDayKey = '';
+  let lastPanelHtml = null;
+  let lastMountAt = 0;
+  const categoryStyleCache = new Map();
   let root = null;
   let renderTimer = 0;
   let summaryTimer = 0;
@@ -176,8 +180,8 @@
       : { part: 0, elapsed: 0, running: false, finished: false, last: 0 };
     activeDrag?.(); pendingBlock = null; renderPending = false; resizeObserver?.disconnect();
     scanGeneration++;
-    cache.clear(); scannedScroller = null; scanComplete = false; scanGroup = ''; scanGroupOrder = [];
-    lastInboxCounts = null; countCacheSnapshot = null;
+    cache.clear(); if (typeof categoryStyleCache !== 'undefined') categoryStyleCache.clear(); scannedScroller = null; scanComplete = false; scanGroup = ''; scanGroupOrder = [];
+    lastInboxCounts = null; countCacheSnapshot = null; if (typeof lastPanelHtml !== 'undefined') lastPanelHtml = null;
     initialRefreshQueued = false; initialRefreshDone = false;
     scheduleRefreshGeneration++; scheduleRefreshOpenedMyDay = false;
     if (root) { root.remove(); root = null; }
@@ -232,6 +236,7 @@
   const visible = el => !!el && el.getClientRects().length > 0;
   const messageList = () => {
     const lists = [...document.querySelectorAll('[data-app-section="MessageList"]')];
+    if (lists.length <= 1) return lists[0] || null;
     return lists.find(list => visible(list) && list.querySelector('[role="complementary"], [role="listbox"]')) ||
       lists.find(visible) || lists[0] || null;
   };
@@ -241,7 +246,7 @@
     @media(prefers-color-scheme:dark){#${ROOT_ID}{--bg:var(--colorNeutralBackground1,#1f2226);--ink:var(--colorNeutralForeground1,#e8eaed);--mute:var(--colorNeutralForeground3,#9aa1ab);--line:var(--colorNeutralStroke2,#3a3d42);--meet:#1c3a57;--focus:#173d31;--admin:#47381a;--rest:#2b2e34}}
     #${ROOT_ID} *{box-sizing:border-box}#${ROOT_ID} button,#${ROOT_ID} input{font:inherit;color:inherit}
     #${ROOT_ID} button{cursor:pointer}#${ROOT_ID} button:focus-visible,#${ROOT_ID} [tabindex]:focus-visible{outline:2px solid var(--brand);outline-offset:1px}
-    .eiw-shell{background:color-mix(in srgb,var(--bg) 88%,transparent);border:1px solid var(--line);border-radius:10px;box-shadow:0 3px 16px rgba(0,0,0,.10);overflow:hidden;backdrop-filter:blur(18px)}
+    .eiw-shell{background:var(--bg);border:1px solid var(--line);border-radius:10px;box-shadow:0 3px 16px rgba(0,0,0,.10);overflow:hidden}
     .eiw-top{height:38px;display:flex;align-items:center;gap:6px;padding:4px 6px 4px 10px}.eiw-title{font-weight:650;flex:1;white-space:nowrap}.eiw-summary{color:var(--mute);font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
     .eiw-iconbtn,.eiw-tab,.eiw-btn{border:1px solid transparent;background:transparent;border-radius:6px;min-height:28px}.eiw-iconbtn{width:30px;padding:0;font-size:17px;display:grid;place-items:center;line-height:1}.eiw-iconbtn:hover,.eiw-btn:hover{background:color-mix(in srgb,var(--brand) 9%,transparent)}
     .eiw-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;padding:0 6px 6px}.eiw-tab{padding:4px 5px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.eiw-tab[aria-selected="true"]{background:var(--brand);color:#fff}.eiw-panel{border-top:1px solid var(--line);padding:10px;max-height:min(480px,55vh);overflow:auto}.eiw-empty{color:var(--mute);padding:18px 8px;text-align:center}.eiw-note{font-size:11px;color:var(--mute);margin:0 0 8px}.eiw-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:7px}.eiw-hd b{font-size:13px}.eiw-btn{border-color:var(--line);padding:4px 9px;background:var(--bg)}
@@ -352,29 +357,40 @@
       const categoryNodes = [...el.querySelectorAll('[aria-label^="Search for all messages with the category"], .fui-Tag__primaryText')];
       const categoryStyles = categoryNodes.map(n => {
         const name = n.textContent.trim();
+        if (!name) return null;
+        const canCache = typeof categoryStyleCache !== 'undefined' && (typeof themeDirty === 'undefined' || !themeDirty);
+        if (canCache && categoryStyleCache.has(name)) return categoryStyleCache.get(name);
         const tag = n.closest('.fui-Tag, [aria-label^="Search for all messages with the category"], [title^="Search for all messages with the category"]') || n;
         const style = getComputedStyle(tag);
-        return { name, bg: style.backgroundColor, color: style.color, border: style.borderColor };
-      }).filter(x => x.name);
+        const entry = { name, bg: style.backgroundColor, color: style.color, border: style.borderColor };
+        if (typeof categoryStyleCache !== 'undefined' && !tag.matches?.(':hover')) categoryStyleCache.set(name, entry);
+        return entry;
+      }).filter(Boolean);
       const categories = [...new Set(categoryStyles.map(x => x.name))];
-      const spans = [...el.querySelectorAll('span')];
+      let spans = null;
+      const getSpans = () => (spans ||= [...el.querySelectorAll('span')]);
       const styles = new Map();
       const fontSize = n => { if (!styles.has(n)) styles.set(n, getComputedStyle(n).fontSize); return styles.get(n); };
       const sender = el.querySelector('span[title*="@"]')?.textContent.trim() ||
         el.querySelector('.ESO13 span, .JBWmn span')?.textContent.trim() ||
-        spans.find(n => visible(n) && fontSize(n) === '14px' && !n.className.includes('Avatar'))?.textContent.trim() || 'Unknown sender';
+        getSpans().find(n => visible(n) && fontSize(n) === '14px' && !n.className.includes('Avatar'))?.textContent.trim() || 'Unknown sender';
       // Compact rows put category tags before the subject and omit .TtcXM.
       // Read the subject container first; never let a tag or its wrapper become a title.
       const isSubject = n => !n.closest('.fui-Tag, [aria-label^="Search for all messages with the category"], [title^="Search for all messages with the category"]') &&
         !n.querySelector('.fui-Tag__primaryText') && !n.closest('button, [role="checkbox"], .fui-Avatar') &&
         n.textContent.trim() && !categories.includes(n.textContent.trim());
       const subject = [...el.querySelectorAll('.TtcXM, .IjzWp > .YVHQ3')].find(isSubject)?.textContent.trim() ||
-        spans.find(n => isSubject(n) && !n.querySelector('span') && visible(n) && fontSize(n) === '13px' && n.textContent.trim() !== sender)?.textContent.trim() || '(no subject)';
+        getSpans().find(n => isSubject(n) && !n.querySelector('span') && visible(n) && fontSize(n) === '13px' && n.textContent.trim() !== sender)?.textContent.trim() || '(no subject)';
       const dated = [...el.querySelectorAll('[title]')].find(n => /\b20\d{2}\b/.test(n.title) && /\d{1,2}:\d{2}/.test(n.title));
       const date = parseDateTitle(dated?.title) || rowDate(el, currentGroup);
       const old = target.get(id) || cache.get(id) || {};
       const next = { id, unread, categories, categoryStyles, sender, subject, date: date || old.date || null, group: currentGroup || old.group || '', row: el };
-      if (!old.id || old.unread !== next.unread || old.subject !== next.subject || old.sender !== next.sender || old.group !== next.group || String(old.date) !== String(next.date) || old.categories?.join('\n') !== next.categories.join('\n') || JSON.stringify(old.categoryStyles) !== JSON.stringify(next.categoryStyles)) changed = true;
+      const stylesChanged = (old.categoryStyles?.length || 0) !== next.categoryStyles.length ||
+        next.categoryStyles.some((s, i) => {
+          const o = old.categoryStyles?.[i];
+          return !o || o.name !== s.name || o.bg !== s.bg || o.color !== s.color || o.border !== s.border;
+        });
+      if (!old.id || old.unread !== next.unread || old.subject !== next.subject || old.sender !== next.sender || old.group !== next.group || String(old.date) !== String(next.date) || old.categories?.join('\n') !== next.categories.join('\n') || stylesChanged) changed = true;
       target.set(id, next);
     });
     return changed;
@@ -564,14 +580,48 @@
     if (!root) return;
     if (!force && interactionActive()) { renderPending = true; return; }
     renderPending = false;
-    const scrolls = ['.eiw-panel', '[data-flow]'].map(selector => [selector, root.querySelector(selector)?.scrollTop || 0]);
-    const active = root.contains(document.activeElement) ? document.activeElement : null;
-    const focusKey = active ? ['data-action', 'data-tab', 'data-todo', 'data-self-sort', 'data-open-message'].find(k => active.hasAttribute(k)) : null;
-    const focusValue = focusKey ? active.getAttribute(focusKey) : null;
-    root.dataset.collapsed = String(state.collapsed);
-    setMarkup(root, `<div class="eiw-shell"><div class="eiw-top"><span class="eiw-title">Widgets</span><span class="eiw-summary"><b></b> unread<span class="eiw-summary-total"> / <b class="eiw-inbox-total"></b><span class="eiw-count-source"></span></span></span><button class="eiw-iconbtn eiw-refresh" data-action="scan" title="Full refresh of the current inbox view" aria-label="Full refresh of the current inbox view"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 8A5.5 5.5 0 1 1 11.9 4.1"/><path d="M13.5 2v4h-4"/></svg></button><button class="eiw-iconbtn eiw-collapse" data-action="collapse" aria-expanded="${!state.collapsed}" aria-label="${state.collapsed ? 'Open' : 'Close'} Widgets"></button></div><div class="eiw-tabs" role="tablist">${[['timeline','Unread'],['schedule','Schedule'],['focus','Focus'],['todo','To-do']].map(([id,label]) => `<button class="eiw-tab" role="tab" data-tab="${id}" aria-selected="${state.tab === id}">${label}</button>`).join('')}</div><div class="eiw-panel" role="tabpanel">${state.collapsed ? '' : panelHTML()}</div></div>`);
-    for (const [selector, top] of scrolls) { const el = root.querySelector(selector); if (el) el.scrollTop = top; }
-    if (focusKey) [...root.querySelectorAll(`[${focusKey}]`)].find(el => el.getAttribute(focusKey) === focusValue)?.focus({ preventScroll: true });
+    const collapsedStr = String(state.collapsed);
+    if (root.dataset.collapsed !== collapsedStr) root.dataset.collapsed = collapsedStr;
+    const nextPanelHtml = state.collapsed ? '' : panelHTML();
+    const panel = root.querySelector('.eiw-panel');
+    const canPatchPanel = !!panel && typeof panel.contains === 'function' && typeof root.querySelectorAll === 'function';
+    if (!canPatchPanel) {
+      const scrolls = ['.eiw-panel', '[data-flow]'].map(selector => [selector, root.querySelector(selector)?.scrollTop || 0]);
+      const active = root.contains(document.activeElement) ? document.activeElement : null;
+      const focusKey = active ? ['data-action', 'data-tab', 'data-todo', 'data-self-sort', 'data-open-message'].find(k => active.hasAttribute(k)) : null;
+      const focusValue = focusKey ? active.getAttribute(focusKey) : null;
+      if (typeof lastPanelHtml !== 'undefined') lastPanelHtml = nextPanelHtml;
+      setMarkup(root, `<div class="eiw-shell"><div class="eiw-top"><span class="eiw-title">Widgets</span><span class="eiw-summary"><b></b> unread<span class="eiw-summary-total"> / <b class="eiw-inbox-total"></b><span class="eiw-count-source"></span></span></span><button class="eiw-iconbtn eiw-refresh" data-action="scan" title="Full refresh of the current inbox view" aria-label="Full refresh of the current inbox view"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 8A5.5 5.5 0 1 1 11.9 4.1"/><path d="M13.5 2v4h-4"/></svg></button><button class="eiw-iconbtn eiw-collapse" data-action="collapse" aria-expanded="${!state.collapsed}" aria-label="${state.collapsed ? 'Open' : 'Close'} Widgets"></button></div><div class="eiw-tabs" role="tablist">${[['timeline','Unread'],['schedule','Schedule'],['focus','Focus'],['todo','To-do']].map(([id,label]) => `<button class="eiw-tab" role="tab" data-tab="${id}" aria-selected="${state.tab === id}">${label}</button>`).join('')}</div><div class="eiw-panel" role="tabpanel">${nextPanelHtml}</div></div>`);
+      for (const [selector, top] of scrolls) {
+        if (top > 0) { const el = root.querySelector(selector); if (el) el.scrollTop = top; }
+      }
+      if (focusKey) [...root.querySelectorAll(`[${focusKey}]`)].find(el => el.getAttribute(focusKey) === focusValue)?.focus({ preventScroll: true });
+    } else {
+      const collapseBtn = root.querySelector('.eiw-collapse');
+      if (collapseBtn && typeof collapseBtn.getAttribute === 'function') {
+        const exp = String(!state.collapsed);
+        const lbl = `${state.collapsed ? 'Open' : 'Close'} Widgets`;
+        if (collapseBtn.getAttribute('aria-expanded') !== exp) collapseBtn.setAttribute('aria-expanded', exp);
+        if (collapseBtn.getAttribute('aria-label') !== lbl) collapseBtn.setAttribute('aria-label', lbl);
+      }
+      for (const tabBtn of root.querySelectorAll('.eiw-tab')) {
+        const sel = String(tabBtn.dataset.tab === state.tab);
+        if (tabBtn.getAttribute('aria-selected') !== sel) tabBtn.setAttribute('aria-selected', sel);
+      }
+      const prevHtml = typeof lastPanelHtml !== 'undefined' ? lastPanelHtml : null;
+      if (nextPanelHtml !== prevHtml) {
+        const scrolls = ['.eiw-panel', '[data-flow]'].map(selector => [selector, root.querySelector(selector)?.scrollTop || 0]);
+        const active = panel.contains(document.activeElement) ? document.activeElement : null;
+        const focusKey = active ? ['data-action', 'data-tab', 'data-todo', 'data-self-sort', 'data-open-message'].find(k => active.hasAttribute(k)) : null;
+        const focusValue = focusKey ? active.getAttribute(focusKey) : null;
+        if (typeof lastPanelHtml !== 'undefined') lastPanelHtml = nextPanelHtml;
+        setMarkup(panel, nextPanelHtml);
+        for (const [selector, top] of scrolls) {
+          if (top > 0) { const el = root.querySelector(selector); if (el) el.scrollTop = top; }
+        }
+        if (focusKey) [...panel.querySelectorAll(`[${focusKey}]`)].find(el => el.getAttribute(focusKey) === focusValue)?.focus({ preventScroll: true });
+      }
+    }
     updateSummary();
     queueGeometry();
   }
@@ -592,6 +642,7 @@
       if (root.style.marginLeft !== margin) root.style.marginLeft = margin;
     }
     if (!themeDirty) return;
+    categoryStyleCache.clear();
     const newMail = [...document.querySelectorAll('[data-app-section="Ribbon"] button')].find(b => (b.getAttribute('aria-label') || b.textContent.trim()) === 'New mail');
     if (newMail) { const s = getComputedStyle(newMail); root.style.setProperty('--brand', s.backgroundColor); root.style.setProperty('--on-brand', s.color); themeDirty = false; }
   }
@@ -624,13 +675,20 @@
   }
 
   function hideOverlappingTimelineLabels() {
-    const labels = [...(root?.querySelectorAll('.eiw-bname') || [])].filter(visible);
+    const allLabels = [...(root?.querySelectorAll('.eiw-bname') || [])];
+    if (!allLabels.length) return;
+    // Batch all geometry reads before mutating classes to prevent per-label layout thrashing.
+    const measured = allLabels.map(label => ({ label, rect: label.getBoundingClientRect() }))
+      .filter(({ rect }) => rect.width > 0 || rect.height > 0);
     let previous = null;
-    labels.forEach(label => {
-      label.classList.remove('overlap-hidden');
-      const rect = label.getBoundingClientRect();
-      if (previous && rect.left < previous.right + 3 && rect.right > previous.left - 3) label.classList.add('overlap-hidden');
-      else previous = rect;
+    const hideFlags = measured.map(({ rect }) => {
+      const overlap = !!previous && rect.left < previous.right + 3 && rect.right > previous.left - 3;
+      if (!overlap) previous = rect;
+      return overlap;
+    });
+    measured.forEach(({ label }, i) => {
+      const hide = hideFlags[i];
+      if (label.classList.contains('overlap-hidden') !== hide) label.classList.toggle('overlap-hidden', hide);
     });
   }
 
@@ -703,12 +761,14 @@
   }
 
   function mount(scrape = true) {
+    lastMountAt = Date.now();
     syncAccount();
     if (!widgetContext()) {
       activeDrag?.();
       resizeObserver?.disconnect();
       document.getElementById(ROOT_ID)?.remove();
       root = null;
+      lastPanelHtml = null;
       scanGeneration++;
       /* Outlook replaces its virtual list when leaving search or another folder. Preserve the
          completed inbox snapshot; returning should restore it, not traverse the new list. */
@@ -724,6 +784,7 @@
     if (!root || !root.isConnected) {
       resizeObserver?.disconnect();
       root = document.createElement('section'); root.id = ROOT_ID; root.setAttribute('aria-label', 'Widgets');
+      lastPanelHtml = null;
       host.insertBefore(root, region); bind(); resizeObserver?.observe(root); created = true;
     } else if (root.parentElement !== host || root.nextElementSibling !== region) host.insertBefore(root, region);
     const scroller = list.querySelector('[data-testid="virtuoso-scroller"]');
@@ -755,10 +816,15 @@
     if (discovered) scrapeMessages();
   }
 
+  let scrollRenderTimer = 0;
   function onListScroll() {
     if (scanning) return;
     lastUserScroll = Date.now();
-    scheduleRender();
+    clearTimeout(scrollRenderTimer);
+    scrollRenderTimer = setTimeout(() => {
+      scrollRenderTimer = 0;
+      if (!document.hidden && !scanning) scheduleRender();
+    }, 250);
   }
 
   const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
@@ -1064,15 +1130,20 @@
     else { themeDirty = true; const ended = advanceFocus(); if (ended) save(); mount(); if (state.tab === 'focus') render(); }
   });
   window.addEventListener('pagehide', () => { advanceFocus(); flushSave(); });
-  // The five-second fallback also runs the collapsed unread checker when mutations are missed.
+  // The five-second fallback checks collapsed unread counts when mutations are missed,
+  // and only refreshes expanded state if unmounted, idle for >=15s, or when time indicators change.
   setInterval(() => {
     if (document.hidden || scanning) return;
-    mount();
-    const minute = `${todayKey()}:${new Date().getHours()}:${new Date().getMinutes()}`;
+    const now = new Date();
+    const today = dateKey(now);
+    const minute = `${today}:${now.getHours()}:${now.getMinutes()}`;
+    const dayChanged = lastDayKey !== '' && today !== lastDayKey;
+    lastDayKey = today;
+    if (state.collapsed || !root?.isConnected || Date.now() - lastMountAt >= 15000) mount();
     if (minute !== lastMinute) {
       lastMinute = minute;
-      state.localBlocks = state.localBlocks.filter(x => x.date >= todayKey());
-      if (!state.collapsed && ['schedule', 'timeline', 'todo'].includes(state.tab)) render();
+      state.localBlocks = state.localBlocks.filter(x => x.date >= today);
+      if (!state.collapsed && (state.tab === 'schedule' || (dayChanged && ['timeline', 'todo'].includes(state.tab)))) render();
     }
   }, 5000);
   mount();

@@ -93,6 +93,8 @@ Open the printed local file URL in Chromium; it displays its own pass/fail resul
 
 ## Releases
 
+- **Styler 0.77:** replaces the universal `*:has(...)` persona-card selector with observer-tagged hosts, scopes header `:has()` selectors to `#OwaTitleBar`, batches root CSS variable updates during `build()`, removes redundant full-document `<span>` scans from `build()`, tracks open menus without polling on `mousemove`, and fixes an undeclared `lastClick` reference in menu positioning.
+- **Widgets 0.4.24:** patches only `.eiw-panel` when panel HTML changes instead of rebuilding the entire widget DOM, skips redundant `scrollTop = 0` forced layouts, caches category tag styles, batches timeline label overlap measurements, debounces scroll refreshes, removes `backdrop-filter` blur compositing, and avoids unnecessary minute-by-minute redraws outside the Schedule tab.
 - **Styler 0.74:** moves the multi-pane mail area 11 pixels right to expose the widget and Inbox left corners, preserving single-pane spacing.
 - **Styler 0.73:** finds the Promotions subject tag without relying on Outlook's generated label class and updates it immediately when virtualized inbox rows are recycled.
 - **Widgets 0.4.23:** restores v0.4.21’s folder, tracked, and cached count sources and adds a collapsed unread checker for visible read flags and arrivals, including a five-second fallback for missed mutations.
