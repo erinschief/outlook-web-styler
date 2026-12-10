@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Outlook Inbox Widgets
 // @namespace    https://github.com/erinschief/outlook-web-styler
-// @version      0.4.24
+// @version      0.4.25
 // @description  Collapsible personal-inbox widgets for unread mail, today's schedule, focus sessions, and Self/Waiting categories.
 // @author       Erin
 // @icon         data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAYAAADimHc4AAAACXBIWXMAAAsTAAALEwEAmpwYAAAG4klEQVR4nO2dW4wURRSGDyreQNQQjfGWKKAxMRGviS8mJohoolG8RhIfffVJfRBlE0F5lIiY3amaXXYTCWs2UTRqAGOiDyYGkCjhsu7OqR5RXPCCLCASsc05vTO4Y0/T3VXd1bcvqRdmtqbr/HU5dep0AVBRUVFRUVFRUVFRUVFRUREF0bgRhPMSSNwKQu0BgUdBKreQReDRqTZuAalehL7xGywa3rkDBH5m3SjSdsGtUHNuT8/wK9xzQOJbIPAf+41X2ShkC4Fr2DaJ0o+XVL1eBQmxhW2UYM/far2RMgciJDISaNqx3TiZl4JvmjU+LTJBc75QEyDUcujHhTB4YBYUlcEDs0DgrdxWoQ4GCHCKv2eMoKlH4Hsg9lwEZWNodA5INRIgwmZzfn6Q8V13BpSVFe5ZgSLUxxbo/whvsrpNOyXs+Z30jl/cdToS6gXQxtv1+VW+XL/ygiDVq8lNQ1Lt86+8cYuJZy8EtOD6T0N79SuXOOlb+dqJ2SaevRDQVOw/Aib1K++2wFSkZKdKgIwKINRK9oXLztDoHLZF6gJ4c9yv7Kb24/lQNnq3zQTpPAdS/Rxoo2QFaI+GJj/MsHs2FB3XnQHCeQIEjoWyjTZhfuT0iNjFD1dUpLMIBG6PZJN0BbB1SpQwonkzCPwwli3sCDB1SiRxGGrN+ZBXesevBYG9HN2Mawdt4v7w6XKSG9GPV0BeWL9/LkhcDVKd0G6/Nl0rp/lQ7YwwIo5yo7Lsug5SvJ+Dj4cjGHk3r3upC9AKx/KPYyPC+nCIG7lm9DzICnzcSi4l/hShQ+2f5vlZEaDF8K5z+WECT4k6G6AQpPOs9fOEmvNQ94Cjbwf6jTvQcPOCafVYFaDFOudSnmYEHo/Qk74GgfdC2gi8GwR+GaHD/OUtyKOX+daXCQFa9P1wNT+swL8jpnQshKSp4U3snYXv8af4+33qusB6MyWAbmOlcz2YJulOkUkBpg/3LyIP98Gxy7WfP61pMdMCtOtyFoHE78KPCHUEJPb8b8ELAzkGwnmeF83wv7ePvbo4jkEuBNB1+VaEyDhrucbsZUV0jUm0uORGgBa9P14YedPDqeEBwT6bm8PcCaC37f8KROOedh218btAqs+thkdyK0CLAWceSLUhdNq79z1KihqJ+Dcb+LdMk3sBTIR+bYbICyOAzuGHzUOiwgnQ9mjUsmjBvrbhG/y3VEcadJsGcy1A1ANwm4kC5BTQaCukANMTYVeCxGM+hj/Gn9F3wkLZfXV8cGqnTOvO3qmN20mvUORT7QGJm0CoN0DiA4EZgRwVxpdBqD+LKUAL4VwJQq3j3s5Fvc3/Fgba5ZIhvRhV9BMvMq7AjVDDJV13zPXmne2NZiEFiIuXTvKt/sLeFmMn1HBpQPBvO2hTBAHqYwuSfcEQN/smH9BuH8ougFCPRTzjjVuOQA2fMd+AvArg8lzfk4LhO0fDarPHrHkUwCXjq3fSN357bVhnToQ8CiDIZbRk/NMj4bVyClBvPGXf+O2RsKxcAtTZ25nMkAB/6Ede8ySANOFq4kcw0LzK8+PVxwZE+LQcAkj1uJFeS4ZvUf/+GjOjAR8ttgAuvTRhaIfbiZmpaGd8r4gzE/wqzdBb8pJiOyZ6akICUKk37o/ZuC55k2lksYUlUvKXJQHoKNToVQVSvQLZeUn6ROYFoMSwWLEhuh3Qf147mIlcf2lw+gklgIaXJBqLozeQrmbsXulIakd+3fBSWtITQMdLEup1MDwNeSJEOYUyjTCcQdGJ0SkKP4jXyLq6LfhFNTzEV7bQ99K+xENGebnCsgB0vBkbuhfTZEPjlvX753Y81y+5EYA6amzoXSgTW3PdMtyRQEup7LkRQJ0AAxe3Bq0HyZfebTP1BDiDF5NpAQhKEefpSOPlZZ0y1OH6Rp2CzuTFZHYK8r2mCzenLkBfx7tanMsT4e91DawlgNoNicTg6XZAEsNLYko2Hi/+k5bOBsBNuRFAqPehcIiIx492R8AqKBwyYijCpgA15z4oHGsnZk/LxcysAHjMTKJWFhG4MfMCCPUuFJYaLsm+AHEioXnB5SPJcG/T2BBAqG+sX0qSODVcamQjpvu5rwDOw1AKZIiNIYUfyIie8T4x/rnf90tDrTm/axKBnXI4kYtHMo10nsyA4b2SSLp6HhABVwmnVrAHSotLXhG9Q2bJ+ALX2jZBNhBd/vuVZHv+atvNzp57KtTvKRj/CAh82nZzs8mAM4+zlBObcsg1PcOdchVAMaNHeFdqzvg7yrPJMrlAU6KsdzXO8RgL7HEOrFFsp/DhhaThW7saizljjU6r6MiQ75qgSwPpsJ/fwt899dkqjucXNqRcUVFRUQEp8y+HrrdrbFozEgAAAABJRU5ErkJggg==
@@ -59,7 +59,8 @@
   let lastDayKey = '';
   let lastPanelHtml = null;
   let lastMountAt = 0;
-  const categoryStyleCache = new Map();
+  const categoryStyleCache = new WeakMap();
+  let lastVisibleScrollHeight = -1;
   let root = null;
   let renderTimer = 0;
   let summaryTimer = 0;
@@ -75,6 +76,9 @@
   let scheduleRefreshOpenedMyDay = false;
   let lastInboxCounts = null;
   let countCacheSnapshot = null;
+  let lastUnreadById = null;
+  let lastVisibleIds = [];
+  let lastVisibleScrollTop = -1;
   let pendingBlock = null;
   let focus = { part: 0, elapsed: 0, running: false, finished: false, last: 0 };
   const PARTS = [
@@ -180,8 +184,11 @@
       : { part: 0, elapsed: 0, running: false, finished: false, last: 0 };
     activeDrag?.(); pendingBlock = null; renderPending = false; resizeObserver?.disconnect();
     scanGeneration++;
-    cache.clear(); if (typeof categoryStyleCache !== 'undefined') categoryStyleCache.clear(); scannedScroller = null; scanComplete = false; scanGroup = ''; scanGroupOrder = [];
-    lastInboxCounts = null; countCacheSnapshot = null; if (typeof lastPanelHtml !== 'undefined') lastPanelHtml = null;
+    cache.clear(); scannedScroller = null; scanComplete = false; scanGroup = ''; scanGroupOrder = [];
+    lastInboxCounts = null; countCacheSnapshot = null;
+    if (typeof lastUnreadById !== 'undefined') lastUnreadById = null;
+    if (typeof lastVisibleIds !== 'undefined') { lastVisibleIds = []; lastVisibleScrollTop = -1; lastVisibleScrollHeight = -1; }
+    if (typeof lastPanelHtml !== 'undefined') lastPanelHtml = null;
     initialRefreshQueued = false; initialRefreshDone = false;
     scheduleRefreshGeneration++; scheduleRefreshOpenedMyDay = false;
     if (root) { root.remove(); root = null; }
@@ -223,9 +230,13 @@
   const widgetContext = () => personalInbox() && !searchActive();
   const dataLoadingAllowed = () => widgetContext() && !state.collapsed;
   function inboxFolderCounts() {
-    const folders = [...document.querySelectorAll('[role="treeitem"][title]')].map(el => {
-      const match = el.getAttribute('title')?.match(/^Inbox\s*[-–—]\s*([\d,]+)\s+items?(?:\s*\(([\d,]+)\s+unread\))?\s*$/i);
-      return match ? { el, total: Number(match[1].replaceAll(',', '')), unread: Number((match[2] || '0').replaceAll(',', '')) } : null;
+    const folders = [...document.querySelectorAll('[role="treeitem"][title], [role="treeitem"][aria-label]')].map(el => {
+      const text = el.getAttribute('title') || el.getAttribute('aria-label') || '';
+      const full = text.match(/^Inbox\s*[-–—]\s*([\d,]+)\s+items?(?:\s*\(([\d,]+)\s+unread\))?\s*$/i);
+      if (full) return { el, total: Number(full[1].replaceAll(',', '')), unread: Number((full[2] || '0').replaceAll(',', '')) };
+      const unreadOnly = text.match(/^Inbox\b[^0-9]*\(?([\d,]+)\s+unread\)?/i);
+      if (unreadOnly) return { el, total: null, unread: Number(unreadOnly[1].replaceAll(',', '')) };
+      return null;
     }).filter(Boolean);
     const selected = folders.find(folder => folder.el.getAttribute('aria-selected') === 'true');
     // Favorites can duplicate the personal Inbox. If unselected Inboxes disagree, do not
@@ -254,7 +265,8 @@
     .eiw-day{display:flex;gap:6px;align-items:center;overflow-x:auto;padding:5px 0}.eiw-pill{flex:none;border-left:4px solid var(--blue);background:color-mix(in srgb,var(--blue) 12%,var(--bg));border-radius:6px;padding:5px 8px;max-width:220px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.eiw-strip{position:relative;height:56px;border-top:1px solid var(--line);margin:18px 0 8px}.eiw-hour{position:absolute;top:-16px;bottom:0;border-left:1px solid var(--line);font-size:9px;color:var(--mute);padding-left:2px}.eiw-event{position:absolute;top:7px;height:40px;min-width:2px;border-left:4px solid var(--brand);border-radius:5px;background:var(--meet);padding:4px 6px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:10px}.eiw-event.focus{background:var(--focus);border-color:var(--green)}.eiw-event.admin{background:var(--admin);border-color:#b07d12}.eiw-event.break{background:var(--rest);border-color:#7b8190}.eiw-now{position:absolute;top:-5px;bottom:0;border-left:2px solid var(--red)}.eiw-now:before{content:"Now";position:absolute;top:-13px;left:-10px;background:var(--red);color:#fff;font-size:8px;padding:0 3px;border-radius:2px}.eiw-next{font-size:11px;font-weight:650;color:var(--red);min-height:15px}.eiw-local{font-size:10px;color:var(--mute);margin-top:8px}.eiw-local-list{display:flex;gap:5px;overflow-x:auto}.eiw-local-list button{flex:none;border:1px dashed var(--brand);background:transparent;border-radius:5px;padding:4px 7px}
     .eiw-focus{position:relative;display:flex;gap:14px;align-items:center}.eiw-ring{position:relative;width:118px;height:118px;flex:none}.eiw-ring svg{width:100%;height:100%;transform:rotate(-90deg)}.eiw-ring circle{fill:none;stroke-width:9}.eiw-ring .back{stroke:var(--line)}.eiw-ring .fill{stroke:var(--green);stroke-linecap:round;stroke-dasharray:314;transition:stroke-dashoffset .2s linear}.eiw-clock{position:absolute;inset:0;display:grid;place-content:center;text-align:center}.eiw-clock b{font-size:25px;font-variant-numeric:tabular-nums}.eiw-clock span{font-size:10px;color:var(--mute)}.eiw-focus-side{flex:1;min-width:0}.eiw-parts{display:flex;gap:3px;height:42px;margin-bottom:10px}.eiw-part{display:grid;place-items:center;min-width:25px;border-radius:5px;background:var(--focus);color:var(--green);font-size:9px;opacity:.65}.eiw-part.break{background:var(--rest);color:var(--mute)}.eiw-part.current{outline:2px solid var(--brand);opacity:1}.eiw-controls{display:flex;gap:5px;flex-wrap:wrap}.eiw-finish{position:absolute;inset:-2px;background:var(--bg);display:grid;place-content:center;text-align:center;border-radius:8px;z-index:2}.eiw-finish b{font-size:18px}.eiw-finish p{color:var(--mute);margin:4px 0 8px}
     .eiw-switch{display:flex;gap:3px}.eiw-switch button{border:1px solid var(--line);background:var(--bg);padding:3px 9px;border-radius:999px}.eiw-switch button[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}.eiw-cards{display:flex;flex-direction:column;gap:7px}.eiw-card{position:relative;height:76px;min-height:76px;display:flex;gap:7px;align-items:flex-start;border:1px solid var(--line);border-left:4px solid var(--orange);border-radius:8px;background:var(--bg);padding:8px 8px 8px 10px;overflow:hidden}.eiw-card.waiting{border-left-color:var(--purple)}.eiw-card.overdue{border-left-color:var(--red);background:color-mix(in srgb,var(--red) 5%,var(--bg))}.eiw-card.dragging{opacity:.55}.eiw-card-main{flex:1;min-width:0}.eiw-card-title,.eiw-people,.eiw-tags{height:18px;line-height:18px;white-space:nowrap;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;text-overflow:ellipsis}.eiw-card-title{font-size:13px;font-weight:650}.eiw-people{font-size:11px;color:var(--mute)}.eiw-tags{display:flex;gap:5px}.eiw-tag{flex:none;border-radius:999px;padding:0 7px;background:color-mix(in srgb,var(--orange) 18%,var(--bg));color:color-mix(in srgb,var(--orange) 75%,var(--ink));font-size:10px;font-weight:600}.eiw-card.waiting .eiw-tag.main{background:color-mix(in srgb,var(--purple) 18%,var(--bg));color:color-mix(in srgb,var(--purple) 75%,var(--ink))}.eiw-tag.extra{background:color-mix(in srgb,var(--blue) 14%,var(--bg));color:color-mix(in srgb,var(--blue) 75%,var(--ink))}.eiw-age{width:42px;flex:none;text-align:center}.eiw-age b{display:block;font-size:15px}.eiw-age span{font-size:9px;color:var(--mute)}.eiw-open{align-self:center;width:28px;height:28px;border:1px solid transparent;background:transparent;border-radius:6px}.eiw-open:hover{border-color:var(--line);color:var(--brand)}.eiw-more{width:100%;margin-top:7px}
-    #${ROOT_ID}[data-collapsed="true"] .eiw-tabs,#${ROOT_ID}[data-collapsed="true"] .eiw-panel,#${ROOT_ID}[data-collapsed="true"] .eiw-title,#${ROOT_ID}[data-collapsed="true"] .eiw-refresh{display:none}
+    #${ROOT_ID}[data-collapsed="true"] .eiw-tabs,#${ROOT_ID}[data-collapsed="true"] .eiw-panel,#${ROOT_ID}[data-collapsed="true"] .eiw-summary,#${ROOT_ID}[data-collapsed="true"] .eiw-refresh{display:none}
+    #${ROOT_ID}[data-collapsed="true"] .eiw-title{flex:1}
     [data-testid="virtuoso-scroller"][data-erin-inbox-scan]{position:relative!important;pointer-events:none!important}
     [data-testid="virtuoso-scroller"][data-erin-inbox-scan]>*{visibility:hidden!important}
     [data-testid="virtuoso-scroller"][data-erin-inbox-scan]:after{content:"Refreshing widget data…";visibility:visible!important;position:sticky;left:0;top:42%;width:100%;height:44px;display:grid;place-items:center;color:var(--colorNeutralForeground3,#616161);font:13px/1.35 "Segoe UI Variable","Segoe UI",sans-serif}
@@ -341,6 +353,7 @@
     let changed = false;
     let currentGroup = target === scanTarget ? scanGroup : '';
     const stream = list.querySelector('[data-testid="virtuoso-item-list"]') || list;
+    const seenIds = [];
     [...stream.querySelectorAll('[id^="groupHeader"], [role="option"][data-convid]')].forEach(el => {
       if (el.id.startsWith('groupHeader')) {
         currentGroup = el.getAttribute('aria-label') || el.textContent.trim();
@@ -352,18 +365,22 @@
       }
       const id = el.dataset.convid;
       if (!id) return;
+      seenIds.push(id);
       const mark = el.querySelector('button[title="Mark as read"],button[aria-label="Mark as read"]');
       const unread = !!mark || /^Unread\b/i.test(el.getAttribute('aria-label') || '');
       const categoryNodes = [...el.querySelectorAll('[aria-label^="Search for all messages with the category"], .fui-Tag__primaryText')];
       const categoryStyles = categoryNodes.map(n => {
         const name = n.textContent.trim();
         if (!name) return null;
-        const canCache = typeof categoryStyleCache !== 'undefined' && (typeof themeDirty === 'undefined' || !themeDirty);
-        if (canCache && categoryStyleCache.has(name)) return categoryStyleCache.get(name);
         const tag = n.closest('.fui-Tag, [aria-label^="Search for all messages with the category"], [title^="Search for all messages with the category"]') || n;
+        const canCache = typeof categoryStyleCache !== 'undefined' && (typeof themeDirty === 'undefined' || !themeDirty);
+        if (canCache) {
+          const cached = categoryStyleCache.get(tag);
+          if (cached && cached.name === name) return cached;
+        }
         const style = getComputedStyle(tag);
         const entry = { name, bg: style.backgroundColor, color: style.color, border: style.borderColor };
-        if (typeof categoryStyleCache !== 'undefined' && !tag.matches?.(':hover')) categoryStyleCache.set(name, entry);
+        if (typeof categoryStyleCache !== 'undefined' && !tag.matches?.(':hover')) categoryStyleCache.set(tag, entry);
         return entry;
       }).filter(Boolean);
       const categories = [...new Set(categoryStyles.map(x => x.name))];
@@ -393,6 +410,28 @@
       if (!old.id || old.unread !== next.unread || old.subject !== next.subject || old.sender !== next.sender || old.group !== next.group || String(old.date) !== String(next.date) || old.categories?.join('\n') !== next.categories.join('\n') || stylesChanged) changed = true;
       target.set(id, next);
     });
+    // If a visible row vanished while the list did not scroll, shrank in height, and neighboring
+    // rows survived, it was archived, deleted, or moved out of the Inbox — evict it from cache.
+    if (target === cache && typeof lastVisibleIds !== 'undefined') {
+      const scroller = list.querySelector?.('[data-testid="virtuoso-scroller"]');
+      const scrollTop = scroller ? scroller.scrollTop : -1;
+      const scrollHeight = scroller ? scroller.scrollHeight : -1;
+      const recentlyScrolled = typeof lastUserScroll !== 'undefined' && Date.now() - lastUserScroll < 500;
+      if (scroller && !recentlyScrolled && lastVisibleScrollTop >= 0 && Math.abs(scrollTop - lastVisibleScrollTop) <= 4 && lastVisibleScrollHeight > 0 && scrollHeight < lastVisibleScrollHeight && seenIds.length > 0 && lastVisibleIds.length > 0) {
+        const currentSet = new Set(seenIds);
+        const hasOverlap = lastVisibleIds.some(id => currentSet.has(id));
+        if (hasOverlap) {
+          for (const prevId of lastVisibleIds) {
+            if (!currentSet.has(prevId) && cache.delete(prevId)) changed = true;
+          }
+        }
+      }
+      if (scroller) {
+        lastVisibleIds = seenIds;
+        lastVisibleScrollTop = scrollTop;
+        lastVisibleScrollHeight = scrollHeight;
+      }
+    }
     return changed;
   }
 
@@ -642,7 +681,6 @@
       if (root.style.marginLeft !== margin) root.style.marginLeft = margin;
     }
     if (!themeDirty) return;
-    categoryStyleCache.clear();
     const newMail = [...document.querySelectorAll('[data-app-section="Ribbon"] button')].find(b => (b.getAttribute('aria-label') || b.textContent.trim()) === 'New mail');
     if (newMail) { const s = getComputedStyle(newMail); root.style.setProperty('--brand', s.backgroundColor); root.style.setProperty('--on-brand', s.color); themeDirty = false; }
   }
@@ -793,11 +831,10 @@
       observedScroller = scroller;
       scroller?.addEventListener('scroll', onListScroll, { passive: true });
     }
-    if (scrape && state.collapsed) checkCollapsedCounts();
     const messagesChanged = scrape && !state.collapsed && !scanning ? scrapeMessages() : false;
     const scheduleChanged = scrape && !state.collapsed && state.tab === 'schedule' ? scrapeMyDay() : false;
     // Counts update in place even while an editor or drag defers panel replacement.
-    updateSummary();
+    if (!state.collapsed) updateSummary();
     if (created || messagesChanged || scheduleChanged) render(); else queueGeometry();
     queueInitialRefresh();
     if (created && !state.collapsed && state.tab === 'schedule') void refreshScheduleFromMyDay();
@@ -902,8 +939,10 @@
       }
       if (completed && valid()) {
         cache.clear(); for (const [id, item] of orderByOutlookGroups(scanTarget, scanGroupOrder)) cache.set(id, item);
-        // A completed sweep discovers old conversations as well as new arrivals.
+        // A completed sweep reconciles the full Inbox view; clear any stale sidebar baseline if sidebar is absent.
+        if (typeof inboxFolderCounts === 'function' && !inboxFolderCounts()) lastInboxCounts = null;
         countCacheSnapshot = { total: cache.size, unread: [...cache.values()].filter(x => x.unread).length };
+        if (typeof lastUnreadById !== 'undefined') lastUnreadById = new Map([...cache].map(([id, item]) => [id, !!item.unread]));
         scannedScroller = scroller; scanComplete = true; scanProgress = 100;
         pruneState();
       }
@@ -931,11 +970,16 @@
   function updateSummary(items = cache) {
     const summary = root?.querySelector('.eiw-summary');
     if (!summary) return;
+    if (summary.hidden !== state.collapsed) summary.hidden = state.collapsed;
+    if (state.collapsed) return;
     const folderCounts = inboxFolderCounts();
-    // Restore v0.4.21's folder / tracked / cached count sources. The collapsed
-    // checker updates visible read flags without rebuilding the widget panel.
+    const currentUnreadById = new Map();
     let cachedUnread = 0;
-    for (const item of items.values()) if (item.unread) cachedUnread++;
+    for (const [id, item] of items) {
+      const isUnread = !!item.unread;
+      currentUnreadById.set(id, isUnread);
+      if (isUnread) cachedUnread++;
+    }
     const snapshot = { total: items.size, unread: cachedUnread };
     let counts = folderCounts;
     let sourceMode = 'folder';
@@ -943,10 +987,28 @@
       lastInboxCounts = { ...folderCounts };
       countCacheSnapshot = snapshot;
     } else if (lastInboxCounts) {
-      if (snapshot && countCacheSnapshot) {
-        const total = Math.max(0, lastInboxCounts.total + snapshot.total - countCacheSnapshot.total);
-        const unread = Math.max(0, Math.min(total, lastInboxCounts.unread + snapshot.unread - countCacheSnapshot.unread));
-        lastInboxCounts = { total, unread };
+      const prevMap = typeof lastUnreadById !== 'undefined' ? lastUnreadById : null;
+      if (prevMap) {
+        let delta = 0;
+        const canCountNew = typeof scanComplete === 'undefined' || scanComplete;
+        for (const [id, isUnread] of currentUnreadById) {
+          if (prevMap.has(id)) {
+            const wasUnread = prevMap.get(id);
+            if (wasUnread !== isUnread) delta += isUnread ? 1 : -1;
+          } else if (isUnread && canCountNew) {
+            delta += 1;
+          }
+        }
+        for (const [id, wasUnread] of prevMap) {
+          if (wasUnread && !currentUnreadById.has(id)) delta -= 1;
+        }
+        lastInboxCounts = {
+          total: lastInboxCounts.total,
+          unread: Math.max(0, lastInboxCounts.unread + delta)
+        };
+      } else if (snapshot && countCacheSnapshot) {
+        const unread = Math.max(0, lastInboxCounts.unread + snapshot.unread - countCacheSnapshot.unread);
+        lastInboxCounts = { total: lastInboxCounts.total, unread };
       }
       countCacheSnapshot = snapshot;
       counts = lastInboxCounts;
@@ -956,30 +1018,31 @@
       countCacheSnapshot = snapshot;
       sourceMode = 'cache';
     }
+    if (typeof lastUnreadById !== 'undefined') lastUnreadById = currentUnreadById;
     const { unread } = counts;
     const total = snapshot?.total;
     const values = summary.querySelectorAll('b');
     const unreadLabel = unread === null ? '—' : String(unread);
     if (values[0] && values[0].textContent !== unreadLabel) values[0].textContent = unreadLabel;
     const totalGroup = summary.querySelector('.eiw-summary-total');
-    const hideTotal = state.collapsed;
-    if (totalGroup && totalGroup.hidden !== hideTotal) totalGroup.hidden = hideTotal;
-    if (!hideTotal && values[1] && values[1].textContent !== String(total)) values[1].textContent = String(total);
+    if (totalGroup && totalGroup.hidden) totalGroup.hidden = false;
+    if (values[1] && values[1].textContent !== String(total)) values[1].textContent = String(total);
     const source = summary.querySelector('.eiw-count-source');
     const sourceLabel = ' conversations';
     if (source && source.textContent !== sourceLabel) source.textContent = sourceLabel;
     const countLabel = sourceMode === 'folder' ? 'Live unread count from the Inbox folder' : sourceMode === 'tracked'
       ? 'Last confirmed unread count, updated from visible changes while Outlook hides folder totals'
       : 'Folder totals unavailable; counts cover cached conversations only';
-    const label = state.collapsed ? countLabel : `${countLabel}. Conversation total counts cached Inbox conversations. ${scanning ? `Scanning current view: ${scanProgress}%` : 'Visible conversations update automatically; full refresh reconciles off-screen changes in the current view'}`;
+    const label = `${countLabel}. Conversation total counts cached Inbox conversations. ${scanning ? `Scanning current view: ${scanProgress}%` : 'Visible conversations update automatically; full refresh reconciles off-screen changes in the current view'}`;
     if (summary.title !== label) summary.title = label;
   }
 
   function scheduleSummary() {
-    if (summaryTimer || document.hidden || !widgetContext()) return;
+    const collapsed = typeof state !== 'undefined' && state.collapsed;
+    if (summaryTimer || document.hidden || collapsed || !widgetContext()) return;
     summaryTimer = setTimeout(() => {
       summaryTimer = 0;
-      if (!document.hidden && widgetContext()) updateSummary();
+      if (!document.hidden && !(typeof state !== 'undefined' && state.collapsed) && widgetContext()) updateSummary();
     }, 120);
   }
 
@@ -1117,8 +1180,8 @@
       if (target.closest('[data-app-section="MessageList"], [data-app-section="DrawerPane"], #OwaTitleBar, #owa-me-control-container') ||
           [...mutation.addedNodes].some(node => outsideWidget(node) && (node.matches('[data-app-section="MessageList"], #OwaTitleBar') || node.querySelector('[data-app-section="MessageList"], #OwaTitleBar')))) relevant = true;
     }
-    // Sidebar mutations take the count-only path, including while the widget is collapsed.
-    if (folderCountChanged) scheduleSummary();
+    // Sidebar mutations take the count-only path when expanded; collapsed skips summary work.
+    if (folderCountChanged && !state.collapsed) scheduleSummary();
     if (relevant) scheduleRender();
   });
   observer.observe(document.documentElement, { childList: true, subtree: true, characterData: true, attributes: true,
@@ -1130,20 +1193,21 @@
     else { themeDirty = true; const ended = advanceFocus(); if (ended) save(); mount(); if (state.tab === 'focus') render(); }
   });
   window.addEventListener('pagehide', () => { advanceFocus(); flushSave(); });
-  // The five-second fallback checks collapsed unread counts when mutations are missed,
-  // and only refreshes expanded state if unmounted, idle for >=15s, or when time indicators change.
+  // Periodic fallback: when collapsed, skip all background polling; when expanded, keep
+  // the top-bar unread summary synced with Outlook's folder tree and refresh time indicators.
   setInterval(() => {
-    if (document.hidden || scanning) return;
+    if (document.hidden || scanning || state.collapsed) return;
     const now = new Date();
     const today = dateKey(now);
     const minute = `${today}:${now.getHours()}:${now.getMinutes()}`;
     const dayChanged = lastDayKey !== '' && today !== lastDayKey;
     lastDayKey = today;
-    if (state.collapsed || !root?.isConnected || Date.now() - lastMountAt >= 15000) mount();
+    if (!root?.isConnected || Date.now() - lastMountAt >= 15000) mount();
+    else updateSummary();
     if (minute !== lastMinute) {
       lastMinute = minute;
       state.localBlocks = state.localBlocks.filter(x => x.date >= today);
-      if (!state.collapsed && (state.tab === 'schedule' || (dayChanged && ['timeline', 'todo'].includes(state.tab)))) render();
+      if (state.tab === 'schedule' || (dayChanged && ['timeline', 'todo'].includes(state.tab))) render();
     }
   }, 5000);
   mount();
